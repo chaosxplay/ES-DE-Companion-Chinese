@@ -141,4 +141,36 @@
     <string name="size_small">小</string>
     <string name="size_medium">中</string>
     <string name="size_large">大</string>
+
+    <string name="guides_add_guide">添加游戏指南</string>
+    <string name="guides_load_manual_on_start">启动游戏时，若没有可用指南则加载游戏手册</string>
+    <string name="guides_update_screensaver">屏幕保护时更新</string>
+    <string name="guides_downloaded">已下载的指南</string>
+    <string name="guides_clear_storage">清除存储内容</string>
+    <string name="guides_clear_confirm_title">清除所有已下载的指南？</string>
+    <string name="guides_clear_confirm_message">此操作会删除所有游戏中保存供离线阅读的指南，且无法撤销。</string>
+    <string name="guides_clear_all">全部清除</string>
+    <string name="ra_update_screensaver">屏幕保护时更新</string>
+    <string name="ra_sign_out">退出登录</string>
+    <string name="ra_username">用户名</string>
+    <string name="ra_web_api_key">Web API 密钥</string>
+    <string name="ra_connect">连接</string>
+    <string name="ra_get_api_key">获取 API 密钥</string>
+    <string name="ra_hide_api_key">隐藏 Web API 密钥</string>
+    <string name="ra_show_api_key">显示 Web API 密钥</string>
+    <string name="setup_esde_folder">ES-DE 文件夹</string>
+    <string name="setup_media_folder">媒体文件夹</string>
+    <string name="setup_custom_system_images_folder">自定义系统图片文件夹</string>
+    <string name="setup_custom_logos_folder">自定义 Logo 文件夹</string>
+    <string name="setup_custom_music_folder">自定义音乐文件夹</string>
+    <string name="setup_change_folder">更改文件夹</string>
+    <string name="setup_clear_folder">清除文件夹</string>
+    <string name="setup_choose_folder">选择文件夹</string>
+    <string name="quit_confirm_title">确定要退出吗？</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+    <string name="bluetooth_allow">允许</string>
+    <string name="bluetooth_not_now">暂不</string>
+    <string name="bluetooth_permission_title">允许访问蓝牙？</string>
+    <string name="bluetooth_permission_explanation">需要蓝牙访问权限才能检查蓝牙是否已启用并显示当前状态。</string>
 </resources>
