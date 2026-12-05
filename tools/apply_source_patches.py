@@ -987,3 +987,107 @@ source = source.replace(
 source = source.replace('Text(nextLabel)', 'Text(nextLabel ?: stringResource(R.string.next))')
 onboarding_path.write_text(source, encoding="utf-8")
 print("Localized extended onboarding flow")
+
+
+# Additional guide management, folder dialogs, and RetroAchievements filter localization.
+def patch_compose_file(relative: str, replacements: dict[str, str], composable_helpers: tuple[str, ...] = ()) -> None:
+    path = ROOT / "app/src/main/java/com/esde/companion" / relative
+    source = path.read_text(encoding="utf-8")
+    import_line = "import androidx.compose.ui.res.stringResource"
+    if import_line not in source:
+        package_match = re.search(r"(?m)^package [^\n]+\n", source)
+        if package_match is None:
+            raise SystemExit(f"Could not locate package declaration in {path}")
+        insert_at = package_match.end()
+        source = source[:insert_at] + "\n" + import_line + "\nimport com.esde.companion.R\n" + source[insert_at:]
+    for signature in composable_helpers:
+        if source.count(signature) != 1:
+            raise SystemExit(f"Expected exactly one helper signature {signature!r} in {path}")
+        source = source.replace(signature, "@Composable\n" + signature, 1)
+    for old, new in replacements.items():
+        if old not in source:
+            raise SystemExit(f"Expected UI text {old!r} was not found in {path}")
+        source = source.replace(old, new)
+    path.write_text(source, encoding="utf-8")
+    print(f"Localized additional UI strings: {relative}")
+
+patch_compose_file("ui/settings/AddGuideMethodScreen.kt", {
+    'title = "Import a File"': 'title = stringResource(R.string.guide_import_file_title)',
+    'subtitle = "Pick a .txt, single-page .html, .pdf, or image file already on this device."': 'subtitle = stringResource(R.string.guide_import_file_subtitle)',
+    'title = "Search GameFAQs"': 'title = stringResource(R.string.guide_search_gamefaqs_title)',
+    'subtitle = "Browse GameFAQs to find and download a guide for this game."': 'subtitle = stringResource(R.string.guide_search_gamefaqs_subtitle)',
+})
+patch_compose_file("ui/settings/DownloadedGuidesScreens.kt", {
+    '"No guides downloaded yet."': 'stringResource(R.string.guides_empty_downloaded)',
+    '"No guides downloaded for this system."': 'stringResource(R.string.guides_empty_system)',
+    '"No guides remain for this game."': 'stringResource(R.string.guides_empty_game)',
+    'contentDescription = "Delete"': 'contentDescription = stringResource(R.string.delete)',
+    'Text("Delete this guide?")': 'Text(stringResource(R.string.guides_delete_confirm_title))',
+    'Text("\\"$guideTitle\\" will be removed from offline storage. This can\\'t be undone.")': 'Text(stringResource(R.string.guides_delete_confirm_message, guideTitle))',
+    'Text("Delete")': 'Text(stringResource(R.string.delete))',
+    'Text("Cancel")': 'Text(stringResource(R.string.cancel))',
+})
+patch_compose_file("ui/drawer/FolderContentsPopup.kt", {
+    'contentDescription = "Close folder"': 'contentDescription = stringResource(R.string.close_folder)',
+    'title = "Rename folder"': 'title = stringResource(R.string.drawer_rename_folder)',
+    'confirmLabel = "Rename"': 'confirmLabel = stringResource(R.string.rename)',
+})
+patch_compose_file("ui/retroachievements/RetroAchievementsSortFilterRow.kt", {
+    'title = "Sort Order"': 'title = stringResource(R.string.ra_sort_order)',
+    'title = "Filter"': 'title = stringResource(R.string.ra_filter)',
+    'title = "Display"': 'title = stringResource(R.string.ra_display)',
+    '"Unlocked First"': 'stringResource(R.string.ra_sort_unlocked_first)',
+    '"Display Order (First)"': 'stringResource(R.string.ra_sort_display_order_first)',
+    '"Display Order (Last)"': 'stringResource(R.string.ra_sort_display_order_last)',
+    '"Won By (Most)"': 'stringResource(R.string.ra_sort_won_by_most)',
+    '"Won By (Least)"': 'stringResource(R.string.ra_sort_won_by_least)',
+    '"Points (Most)"': 'stringResource(R.string.ra_sort_points_most)',
+    '"Points (Least)"': 'stringResource(R.string.ra_sort_points_least)',
+    '"Title (A - Z)"': 'stringResource(R.string.ra_sort_title_az)',
+    '"Title (Z - A)"': 'stringResource(R.string.ra_sort_title_za)',
+    '"Type (Asc)"': 'stringResource(R.string.ra_sort_type_asc)',
+    '"Type (Desc)"': 'stringResource(R.string.ra_sort_type_desc)',
+    '"Missable Only"': 'stringResource(R.string.ra_filter_missable_only)',
+    '"Locked Only"': 'stringResource(R.string.ra_filter_locked_only)',
+    '"Unlock Rate"': 'stringResource(R.string.ra_display_unlock_rate)',
+    '"Points"': 'stringResource(R.string.ra_points)',
+    '"Total Unlocks"': 'stringResource(R.string.ra_display_total_unlocks)',
+    '"Hardcore Unlocks"': 'stringResource(R.string.ra_display_hardcore_unlocks)',
+}, (
+    "private fun AchievementSortOrder.displayLabel(): String =",
+    "private fun AchievementFilterOption.displayLabel(): String =",
+    "private fun AchievementDisplayField.displayLabel(): String =",
+))
+patch_compose_file("ui/retroachievements/SystemGamesSortFilterRow.kt", {
+    'title = "Sort Order"': 'title = stringResource(R.string.ra_sort_order)',
+    'title = "Game Type"': 'title = stringResource(R.string.ra_game_type)',
+    'title = "Has Achievements"': 'title = stringResource(R.string.ra_has_achievements)',
+    'title = "Progress"': 'title = stringResource(R.string.ra_progress)',
+    '"Achievements (Most)"': 'stringResource(R.string.ra_system_sort_achievements_most)',
+    '"Achievements (Least)"': 'stringResource(R.string.ra_system_sort_achievements_least)',
+    '"Points (Most)"': 'stringResource(R.string.ra_sort_points_most)',
+    '"Points (Least)"': 'stringResource(R.string.ra_sort_points_least)',
+    '"Progress (Most)"': 'stringResource(R.string.ra_system_sort_progress_most)',
+    '"Progress (Least)"': 'stringResource(R.string.ra_system_sort_progress_least)',
+    '"Title (A - Z)"': 'stringResource(R.string.ra_sort_title_az)',
+    '"Title (Z - A)"': 'stringResource(R.string.ra_sort_title_za)',
+    '"Retail"': 'stringResource(R.string.ra_game_type_retail)',
+    '"Hack"': 'stringResource(R.string.ra_game_type_hack)',
+    '"Homebrew"': 'stringResource(R.string.ra_game_type_homebrew)',
+    '"Prototype"': 'stringResource(R.string.ra_game_type_prototype)',
+    '"Unlicensed"': 'stringResource(R.string.ra_game_type_unlicensed)',
+    '"Demo"': 'stringResource(R.string.ra_game_type_demo)',
+    '"Yes"': 'stringResource(R.string.yes)',
+    '"No"': 'stringResource(R.string.no)',
+    '"Both"': 'stringResource(R.string.ra_both)',
+    '"All Games"': 'stringResource(R.string.ra_progress_all_games)',
+    '"None"': 'stringResource(R.string.ra_progress_none)',
+    '"Some"': 'stringResource(R.string.ra_progress_some)',
+    '"Completed"': 'stringResource(R.string.ra_progress_completed)',
+    '"Mastered"': 'stringResource(R.string.ra_progress_mastered)',
+}, (
+    "private fun SystemGameSortOrder.displayLabel(): String =",
+    "private fun RetroGameType.displayLabel(): String =",
+    "private fun HasAchievementsFilter.displayLabel(): String =",
+    "private fun ProgressFilter.displayLabel(): String =",
+))
