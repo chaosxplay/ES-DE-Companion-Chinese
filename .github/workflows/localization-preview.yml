@@ -1,0 +1,68 @@
+name: Build localization preview
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "app/src/main/res/values/**"
+      - "app/src/main/res/values-zh-rCN/**"
+      - "app/src/main/res/values-zh-rTW/**"
+      - "tools/**"
+      - ".github/workflows/localization-preview.yml"
+
+concurrency:
+  group: localization-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out localization project
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Check out upstream source
+        run: |
+          git init upstream
+          git -C upstream remote add origin https://github.com/RobZombie9043/es-de-companion.git
+          git -C upstream fetch --depth 1 origin 8789c5723e6aa553841f5f0f67840e1c03eff472
+          git -C upstream checkout --detach FETCH_HEAD
+
+      - name: Apply verified Compose localization patches
+        run: |
+          python3 tools/apply_source_patches.py
+
+      - name: Overlay Android string resources
+        run: |
+          mkdir -p upstream/app/src/main/res/values
+          mkdir -p upstream/app/src/main/res/values-zh-rCN
+          mkdir -p upstream/app/src/main/res/values-zh-rTW
+          cp -R app/src/main/res/values/. upstream/app/src/main/res/values/
+          cp -R app/src/main/res/values-zh-rCN/. upstream/app/src/main/res/values-zh-rCN/
+          cp -R app/src/main/res/values-zh-rTW/. upstream/app/src/main/res/values-zh-rTW/
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build optimized release APK
+        working-directory: upstream
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleRelease
+
+      - name: Upload preview APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: esde-companion-chinese-preview
+          path: upstream/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 1
