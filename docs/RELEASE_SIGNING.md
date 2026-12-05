@@ -21,6 +21,18 @@ This password encrypts the one-time download bundle. Keep it until you have decr
 
 The artifact contains only an AES-256 encrypted ZIP. The temporary runner removes the plaintext keystore and credentials before the artifact is uploaded. The artifact expires after one day.
 
+## 3. Verify the keystore on GitHub (optional, recommended)
+
+You do not need to install Java or run `keytool` on Windows. The repository has a cloud verification workflow that uses JDK 17 on a temporary GitHub-hosted runner.
+
+1. Open [Actions → Verify Android release keystore](https://github.com/chaosxplay/ES-DE-Companion-Chinese/actions/workflows/verify-release-keystore.yml).
+2. Click **Run workflow**.
+3. Enter the numeric run ID of the successful **Generate encrypted Android release keystore** run. You can find it in that run's URL, for example the number after `/actions/runs/`.
+4. Click **Run workflow** and wait for the verification to finish.
+
+The workflow downloads the encrypted artifact from that run, decrypts it using `KEYSTORE_EXPORT_PASSWORD`, and checks the JKS, the `esdecompanion` alias, the certificate, and the private-key password. It does not upload the keystore, credentials, or private key as an artifact. A successful result means the signing bundle is internally consistent.
+
+
 ## 3. Decrypt the bundle on Windows
 
 The following commands use OpenSSL. Git for Windows commonly includes OpenSSL in Git Bash; if the `openssl` command is unavailable, install an OpenSSL build from a trusted source.
