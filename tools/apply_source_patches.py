@@ -1117,6 +1117,16 @@ print("Configured optimized release preview signing")
 patch_compose_file("ui/main/LongPressSettingsMenu.kt", {
     "is MenuPage.Category -> current.category.title": "is MenuPage.Category -> current.category.localizedTitle()",
 })
+
+long_press_path = ROOT / "app/src/main/java/com/esde/companion/ui/main/LongPressSettingsMenu.kt"
+long_press_source = long_press_path.read_text(encoding="utf-8")
+category_import = "import com.esde.companion.ui.settings.SettingsCategory"
+localized_title_import = "import com.esde.companion.ui.settings.localizedTitle"
+if localized_title_import not in long_press_source:
+    if category_import not in long_press_source:
+        raise SystemExit("Could not locate SettingsCategory import in LongPressSettingsMenu.kt")
+    long_press_source = long_press_source.replace(category_import, category_import + "\n" + localized_title_import, 1)
+long_press_path.write_text(long_press_source, encoding="utf-8")
 patch_compose_file("ui/settings/SettingsShared.kt", {
     'text = "Quit Companion App",': "text = stringResource(R.string.quit_companion_app),",
 })
