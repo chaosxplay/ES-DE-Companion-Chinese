@@ -1,0 +1,52 @@
+name: Build localization preview
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "app/src/main/res/values-zh-rCN/**"
+      - "app/src/main/res/values-zh-rTW/**"
+      - ".github/workflows/localization-preview.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out localization project
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Check out upstream source
+        run: |
+          git clone --depth 1 --branch master https://github.com/RobZombie9043/es-de-companion.git upstream
+
+      - name: Overlay Chinese resources
+        run: |
+          mkdir -p upstream/app/src/main/res/values-zh-rCN
+          mkdir -p upstream/app/src/main/res/values-zh-rTW
+          cp -R app/src/main/res/values-zh-rCN/. upstream/app/src/main/res/values-zh-rCN/
+          cp -R app/src/main/res/values-zh-rTW/. upstream/app/src/main/res/values-zh-rTW/
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        working-directory: upstream
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleDebug
+
+      - name: Upload preview APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: esde-companion-chinese-preview
+          path: upstream/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
