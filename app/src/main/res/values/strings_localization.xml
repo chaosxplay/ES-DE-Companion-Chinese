@@ -361,7 +361,7 @@
     <string name="guides_add_guide_description">Choose a system and game, then import a guide file or search GameFAQs.</string>
     <string name="guides_manual_fallback_title">Load game manual when a guide is unavailable</string>
     <string name="guides_manual_fallback_description">When Game Playing Behavior is set to Guide and the current game has no downloaded guide, show its manual instead.</string>
-    <string name="guides_update_screensaver_description">Switch the open guide to the screensaver's game while it is active.</string>
+    <string name="guides_update_screensaver_description">Switch the open guide to the game shown by the screensaver while active.</string>
     <string name="guides_downloaded_description">Browse every guide saved for offline reading, organized by system and game.</string>
     <string name="guides_browse_downloaded">Browse Downloaded Guides</string>
     <string name="guides_clear_storage_description">Removes every guide saved for offline reading, across all games.</string>
