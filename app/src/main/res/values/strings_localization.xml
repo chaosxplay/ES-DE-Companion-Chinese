@@ -283,4 +283,26 @@
     <string name="setup_es_settings_found">settings/es_settings.xml found</string>
     <string name="setup_incorrect_folder">Folder found, but it appears to be the wrong folder</string>
     <string name="setup_folder_found">Folder found</string>
+
+    <string name="onboarding_storage_access">Storage access</string>
+    <string name="onboarding_storage_description">ES-DE Companion reads the ES-DE log file and media folder directly from storage. Grant “All files access” to continue.</string>
+    <string name="onboarding_esde_folder">ES-DE folder</string>
+    <string name="onboarding_esde_folder_description">Select the ES-DE folder that ES-DE itself is configured to use.\nCurrently: %1$s</string>
+    <string name="onboarding_incorrect_esde_folder">This folder exists, but settings/es_settings.xml was not found inside it. It appears to be the wrong folder. Choose the correct one to continue.</string>
+    <string name="onboarding_media_folder_description">The ES-DE downloaded_media folder, used to show game artwork.\nCurrently: %1$s</string>
+    <string name="onboarding_media_folder_missing">ES-DE settings point to this path, but it does not exist. Choose the correct folder.</string>
+    <string name="onboarding_leftover_scripts">Leftover script files</string>
+    <string name="onboarding_legacy_scripts_description">Found %1$d leftover script file(s) from an older version of ES-DE Companion. These are no longer required. Removing them will improve performance.</string>
+    <string name="onboarding_esde_settings">ES-DE settings</string>
+    <string name="onboarding_event_settings_description">ES-DE Companion needs a few settings enabled in ES-DE itself: Main Menu &gt; Other Settings &gt;</string>
+    <string name="onboarding_enable_custom_scripts">- “Enable Custom Event Scripts”</string>
+    <string name="onboarding_enable_browsing_scripts">- “Browsing Custom Event Scripts”</string>
+    <string name="onboarding_enable_debug_mode">- “Debug Mode”</string>
+    <string name="onboarding_event_settings_followup">Make these changes in ES-DE, then navigate back out of the settings menu. This will be detected automatically.</string>
+    <string name="onboarding_debug_skip_warning">Warning: “DebugSkipInputLogging” is enabled in es_settings.xml. ES-DE Companion will not be able to detect which direction you are navigating, so slide animations will not work correctly. This is not required to fix. If you want to change it, this option is not in the ES-DE settings menu; edit es_settings.xml directly and set it back to false.</string>
+    <string name="onboarding_confirm_working">Confirm it is working</string>
+    <string name="onboarding_live_log_description">Browse to a system or game in ES-DE now to confirm the log is found and generating activity.</string>
+    <string name="finishing">Finishing…</string>
+    <string name="finish_setup">Finish setup</string>
+    <string name="next">Next</string>
 </resources>
