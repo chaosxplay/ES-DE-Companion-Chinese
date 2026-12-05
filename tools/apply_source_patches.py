@@ -310,9 +310,6 @@ print("All verified locale patches applied")
 settings_patches = {
     "ui/settings/OtherSettingsContent.kt": {
         "Check for Updates": "other_check_for_updates",
-        "Update available": "other_update_available",
-        "Up to date": "other_up_to_date",
-        "Check failed": "other_check_failed",
         "Close Companion App on ES-DE Quit": "other_close_companion_on_quit",
         "Close ES-DE Companion when ES-DE quits": "other_close_companion_description",
         "Launch ES-DE on Companion App Start": "other_launch_esde_on_start",
@@ -335,10 +332,6 @@ settings_patches = {
         "Accessibility service not granted - required to detect the BACK button": "thor_accessibility_back_required",
         "Privileged settings service not found on this firmware - Task Killer is unavailable": "thor_task_killer_unavailable",
         "Force-Quit Target": "thor_force_quit_target",
-        "Focus App": "thor_focus_app",
-        "This Screen": "this_screen",
-        "Other Screen": "other_screen",
-        "Both Screens": "thor_both_screens",
         "Volume Control": "thor_volume_control",
         "Customize the volume button behavior": "thor_volume_control_description",
         "Accessibility service not granted - required to intercept the volume buttons": "thor_accessibility_volume_required",
@@ -347,9 +340,6 @@ settings_patches = {
         "Volume buttons use standard system behavior.": "thor_volume_standard",
         "Volume buttons control both screens together.": "thor_volume_linked",
         "Volume buttons control the screen currently in focus.": "thor_volume_follow_focus",
-        "Default": "thor_default",
-        "Synced": "thor_synced",
-        "Focus": "thor_focus",
         "Choose Trigger Apps": "thor_choose_trigger_apps",
         "Choose Excluded Apps": "thor_choose_excluded_apps",
         "Grant": "grant_permission_short",
@@ -375,9 +365,6 @@ settings_patches = {
         "Background Music": "sound_background_music",
         "Enable background music": "sound_enable_background_music",
         "Volume During Video Playback": "sound_volume_video",
-        "Unchanged": "sound_unchanged",
-        "Lower": "sound_lower",
-        "Pause": "sound_pause",
     },
 }
 
