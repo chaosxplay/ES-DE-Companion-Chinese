@@ -5,6 +5,7 @@ Every expected source fragment must occur exactly once. This deliberately fails
 closed when upstream changes, so a localization patch cannot silently drift.
 """
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1] / "upstream"
 
