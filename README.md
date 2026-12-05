@@ -31,7 +31,7 @@ Traditional Chinese is maintained with Taiwan terminology and phrasing rather th
 
 ### Build notes
 
-The preview workflow checks out the pinned upstream 1.1.2 commit `8789c5723e6aa553841f5f0f67840e1c03eff472`, applies the localization patches in `tools/apply_source_patches.py`, overlays the Android string resources, and builds a release APK. The formal release workflow uses the same pinned source.
+The official release workflow checks out the pinned upstream 1.1.2 commit `8789c5723e6aa553841f5f0f67840e1c03eff472`, applies the verified localization patches in `tools/apply_source_patches.py`, overlays the Android string resources, signs the APK with the project's permanent release keystore, and publishes the tagged release. The four signing credentials are supplied through GitHub Actions repository secrets.
 
 ### Project structure
 
@@ -70,7 +70,7 @@ The preview workflow checks out the pinned upstream 1.1.2 commit `8789c5723e6aa5
 
 ### 构建说明
 
-预览工作流固定检出上游 ES-DE Companion 1.1.2 的 commit `8789c5723e6aa553841f5f0f67840e1c03eff472`，应用 `tools/apply_source_patches.py` 中经过验证的 Compose 本地化补丁，再覆盖 Android 字符串资源并构建 release APK。正式发行工作流使用相同的上游源码基线。
+正式发行工作流固定检出上游 ES-DE Companion 1.1.2 的 commit `8789c5723e6aa553841f5f0f67840e1c03eff472`，应用 `tools/apply_source_patches.py` 中经过验证的 Compose 本地化补丁，再覆盖 Android 字符串资源，使用项目固定的正式发行密钥签名 APK，并发布对应的 GitHub Release。签名凭据通过 GitHub Actions 仓库 Secrets 提供。
 
 ### 目录说明
 
