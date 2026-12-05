@@ -33,7 +33,7 @@ You do not need to install Java or run `keytool` on Windows. The repository has 
 The workflow downloads the encrypted artifact from that run, decrypts it using `KEYSTORE_EXPORT_PASSWORD`, and checks the JKS, the `esdecompanion` alias, the certificate, and the private-key password. It does not upload the keystore, credentials, or private key as an artifact. A successful result means the signing bundle is internally consistent.
 
 
-## 3. Decrypt the bundle on Windows
+## 4. Decrypt the bundle on Windows
 
 The following commands use OpenSSL. Git for Windows commonly includes OpenSSL in Git Bash; if the `openssl` command is unavailable, install an OpenSSL build from a trusted source.
 
@@ -55,7 +55,7 @@ Extract `signing-bundle.zip`. Keep both files:
 
 The credentials file contains the keystore password, key alias, and key password. Store it securely with a separate backup of the JKS file. Do not upload either file to GitHub or send them in chat.
 
-## 4. Add the four release-signing secrets
+## 5. Add the four release-signing secrets
 
 Open [Repository Settings → Secrets and variables → Actions](https://github.com/chaosxplay/ES-DE-Companion-Chinese/settings/secrets/actions).
 
@@ -78,7 +78,7 @@ Paste the clipboard value into the `ANDROID_KEYSTORE_BASE64` secret. The other t
 
 After all four release secrets are saved and the encrypted artifact has been decrypted and backed up, delete the temporary `KEYSTORE_EXPORT_PASSWORD` secret from GitHub Settings.
 
-## 5. Create the formal Release from the GitHub website
+## 6. Create the formal Release from the GitHub website
 
 No terminal or local repository is needed:
 
@@ -91,7 +91,7 @@ No terminal or local repository is needed:
 
 Publishing the tag starts `.github/workflows/chinese-release.yml`, which builds the pinned upstream 1.1.2 source, signs the APK with the four release secrets, and attaches the APK to the GitHub Release.
 
-## 6. Important signing and installation notes
+## 7. Important signing and installation notes
 
 - The Android application ID remains `com.esde.companion`.
 - The generated keystore is the permanent signing identity for this Chinese edition. Keep multiple offline backups. If it is lost, future APKs signed with a replacement key cannot update installations signed with this key.
