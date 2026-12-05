@@ -23,7 +23,11 @@
 - The user reported complete translations in tested flows with no significant issues.
 - Optimized preview APK size reported at approximately 7.5 MB.
 
-### Maintainer\n\n- Localization and maintenance: [chaosxplay](https://github.com/chaosxplay).\n\n### Installation and update notes
+### Maintainer
+
+- Localization and maintenance: [chaosxplay](https://github.com/chaosxplay).
+
+### Installation and update notes
 - This edition retains the upstream application ID `com.esde.companion`.
 - The formal release APK must be signed with the project's stable release keystore.
 - Preview APKs use the GitHub Actions runner's debug signing identity and are not suitable as the long-term update signing identity. Installing the signed formal release over a preview build may require uninstalling the preview first; back up app settings before switching.

@@ -4,7 +4,9 @@
 
 Unofficial Chinese localization project for [ES-DE Companion](https://github.com/RobZombie9043/es-de-companion).
 
-This repository provides Simplified Chinese and Taiwan Traditional Chinese localization while retaining the upstream application's English fallback and core behavior. It also preserves the upstream dual-display features used by devices such as the AYN Thor.\n\nMaintainer: [chaosxplay](https://github.com/chaosxplay).
+This repository provides Simplified Chinese and Taiwan Traditional Chinese localization while retaining the upstream application's English fallback and core behavior. It also preserves the upstream dual-display features used by devices such as the AYN Thor.
+
+Maintainer: [chaosxplay](https://github.com/chaosxplay).
 
 > This is an independent community localization project. It is not an official ES-DE or ES-DE Companion release.
 
@@ -37,7 +39,7 @@ Preview artifacts are temporary and currently retained for **1 day**. The formal
 
 ### Build notes
 
-The preview workflow checks out the upstream `master` branch, applies the localization patches in `tools/apply_source_patches.py`, overlays the Android string resources, and builds a release APK. Since upstream is currently checked out by branch name rather than a pinned commit, separate preview runs may include different upstream changes.
+The preview workflow checks out the pinned upstream 1.1.2 commit `8789c5723e6aa553841f5f0f67840e1c03eff472`, applies the localization patches in `tools/apply_source_patches.py`, overlays the Android string resources, and builds a release APK. The formal release workflow uses the same pinned source.
 
 ### Project structure
 
@@ -60,7 +62,9 @@ The preview workflow checks out the upstream `master` branch, applies the locali
 
 本项目为 ES-DE Companion 提供简体中文和台湾繁体中文界面，同时保留英文回退资源及上游应用的核心功能，重点兼容 AYN Thor 等双屏设备。
 
-本项目为非官方社区汉化项目，与 ES-DE 及 ES-DE Companion 官方项目无隶属关系。\n\n汉化与维护： [chaosxplay](https://github.com/chaosxplay)。
+本项目为非官方社区汉化项目，与 ES-DE 及 ES-DE Companion 官方项目无隶属关系。
+
+汉化与维护： [chaosxplay](https://github.com/chaosxplay)。
 
 ### 当前状态
 
@@ -81,7 +85,7 @@ The preview workflow checks out the upstream `master` branch, applies the locali
 
 ### 构建说明
 
-预览工作流会检出上游 `master` 分支，应用 `tools/apply_source_patches.py` 中经过验证的 Compose 本地化补丁，再覆盖 Android 字符串资源并构建 release APK。当前上游使用分支名检出，尚未固定到特定 commit，因此不同日期的预览构建可能包含不同的上游改动。
+预览工作流固定检出上游 ES-DE Companion 1.1.2 的 commit `8789c5723e6aa553841f5f0f67840e1c03eff472`，应用 `tools/apply_source_patches.py` 中经过验证的 Compose 本地化补丁，再覆盖 Android 字符串资源并构建 release APK。正式发行工作流使用相同的上游源码基线。
 
 ### 目录说明
 
@@ -104,7 +108,9 @@ The preview workflow checks out the upstream `master` branch, applies the locali
 
 本專案為 ES-DE Companion 提供簡體中文與台灣繁體中文介面，同時保留英文回退資源及上游應用程式的核心功能，並著重維持 AYN Thor 等雙螢幕裝置的相容性。
 
-本專案為非官方社群漢化專案，與 ES-DE 及 ES-DE Companion 官方專案並無隸屬關係。\n\n漢化與維護：[chaosxplay](https://github.com/chaosxplay)。
+本專案為非官方社群漢化專案，與 ES-DE 及 ES-DE Companion 官方專案並無隸屬關係。
+
+漢化與維護：[chaosxplay](https://github.com/chaosxplay)。
 
 ### 目前狀態
 
