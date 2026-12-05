@@ -37,7 +37,7 @@ Continue checking less frequently used dialogs, edge cases, and newly introduced
 
 - Run the upstream build and localization resource checks.
 - Verify there are no missing-resource failures for English, zh-CN, and zh-TW.
-- Build the optimized release APK through GitHub Actions.
+- Build the optimized, signed APK through the official GitHub Actions release workflow.
 - Test on the AYN Thor, including language switching and the dual-display behavior that is relevant to this application.
 - Record device-test findings before changing already validated strings or build settings.
 
@@ -53,17 +53,14 @@ Continue checking less frequently used dialogs, edge cases, and newly introduced
 - English fallback, Simplified Chinese (`values-zh-rCN`), and Taiwan Traditional Chinese (`values-zh-rTW`) resources are present.
 - In-app language selection supports Follow System, 简体中文, 繁體中文, and English.
 - The tested UI coverage includes onboarding, main navigation, settings categories and options, Thor-specific settings, backup/restore, widgets, sound/background music, game guides, and RetroAchievements-related screens.
-- The user has tested the preview APK on an AYN Thor dual-screen handheld and reported complete translations in the tested flows with no significant issues.
-- The optimized APK size is approximately 7.5 MB according to the device test report.
-- GitHub Actions run 47488166378 for commit 29322fbe5e26a5f45ed5f28b29fec60784302698 completed successfully and uploaded the `esde-companion-chinese-preview` artifact.
-- Preview artifacts currently expire after one day.
-- The Chinese edition version is `1.0.0-zh` (version code 39), based on upstream release 1.1.2 at commit `8789c5723e6aa553841f5f0f67840e1c03eff472`. Both preview and formal release workflows now use this pinned source. The formal release workflow requires a stable signing keystore supplied through GitHub Actions repository secrets.
-- A formal version number, signed distribution process, and public stable release have not yet been established.
+- The Chinese edition v1.0.0-zh has been formally released as a signed GitHub Release.
+- The official release is based on upstream ES-DE Companion 1.1.2 at commit `8789c5723e6aa553841f5f0f67840e1c03eff472`.
+- The official release workflow signs APKs using the project's permanent release keystore supplied through GitHub Actions repository secrets.
+- The user has tested the official release on an AYN Thor dual-screen handheld and reported complete translations in the tested flows with no significant issues.
 
-## Remaining release-readiness work
+## Ongoing maintenance
 
-1. Keep the current tested localization and APK optimization as the stable baseline.
-2. Continue a conservative review of low-frequency UI strings and resource consistency.
-3. Pin the upstream source commit used by a release build.
-4. Decide the first project version and document its relationship to the upstream version.
-5. Prepare a tagged release only after the release artifact and installation/update expectations are confirmed.
+1. Review low-frequency UI strings and resource consistency.
+2. Re-audit newly introduced upstream Compose UI strings when synchronizing upstream changes.
+3. Verify language resources and build output before each official release.
+4. Preserve the established application ID and permanent signing identity for all future updates.
