@@ -215,4 +215,30 @@
     <string name="refresh">重新整理</string>
     <string name="ra_select_correct_game">選擇正確的遊戲</string>
     <string name="search">搜尋</string>
+
+    <string name="widget_text_size">文字大小：%1$dsp</string>
+    <string name="widget_text_color">文字顏色</string>
+    <string name="widget_background_color">背景顏色</string>
+    <string name="widget_mode">模式</string>
+    <string name="widget_no_rating_behavior">沒有評分時的顯示方式</string>
+    <string name="widget_star_fill_color">星星填滿顏色</string>
+    <string name="widget_star_outline_color">星星外框顏色</string>
+    <string name="widget_audio">音訊</string>
+    <string name="widget_loop">循環播放</string>
+    <string name="widget_letterbox_bars">顯示黑邊</string>
+    <string name="widget_render_above_ui">顯示於介面上層</string>
+    <string name="widget_image_transitions">圖片轉場效果</string>
+    <string name="widget_logo_transitions">Logo 轉場效果</string>
+    <string name="widget_logo_glint">Logo 光澤效果</string>
+    <string name="widget_color">顏色</string>
+    <string name="widget_hex_code">十六進位色碼</string>
+    <string name="widget_invalid_hex">請輸入 6 位十六進位色碼，例如 3A7BD5</string>
+    <string name="widget_rounded_corners">圓角</string>
+    <string name="exit">離開</string>
+    <string name="ra_search_games">搜尋遊戲</string>
+    <string name="ra_supported_game_hashes">支援的遊戲雜湊值</string>
+    <string name="ra_none_on_file">沒有可用記錄。</string>
+    <string name="ra_matches_game_hash">符合此遊戲的 ROM 雜湊值</string>
+    <string name="ra_matched_rom_hash">透過 ROM 雜湊值比對 — 點選以查看支援的雜湊值</string>
+    <string name="ra_matched_title_unverified">透過遊戲標題比對，尚未經 ROM 雜湊值驗證 — 點選以查看支援的雜湊值</string>
 </resources>
