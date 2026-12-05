@@ -896,11 +896,11 @@ simple_onboarding = {
     'title = "Media folder"': 'title = stringResource(R.string.setup_media_folder)',
     'title = "Leftover script files"': 'title = stringResource(R.string.onboarding_leftover_scripts)',
     'title = "ES-DE settings"': 'title = stringResource(R.string.onboarding_esde_settings)',
-    'title = "Confirm it\\'s working"': 'title = stringResource(R.string.onboarding_confirm_working)',
+    'title = "Confirm it\'s working"': 'title = stringResource(R.string.onboarding_confirm_working)',
     'Text("Access granted.")': 'Text(stringResource(R.string.access_granted))',
     'Text("Grant access")': 'Text(stringResource(R.string.grant_access))',
     'Text("Found settings/es_settings.xml - this looks right.")': 'Text(stringResource(R.string.esde_settings_file_found))',
-    'Text("Checking ES-DE\\'s installation...")': 'Text(stringResource(R.string.checking_esde_installation))',
+    'Text("Checking ES-DE\'s installation...")': 'Text(stringResource(R.string.checking_esde_installation))',
     'Text("Choose different folder")': 'Text(stringResource(R.string.choose_different_folder))',
     'Text("Folder found.")': 'Text(stringResource(R.string.folder_found))',
     'Text("Delete these files")': 'Text(stringResource(R.string.delete_these_files))',
@@ -927,15 +927,15 @@ source = source.replace(
     'stringResource(R.string.onboarding_incorrect_esde_folder)',
 )
 source = source.replace(
-    '"This folder doesn\\'t exist. Choose the correct folder."',
+    '"This folder doesn\'t exist. Choose the correct folder."',
     'stringResource(R.string.folder_not_found_choose_correct)',
 )
 source = source.replace(
-    'description = "ES-DE\\'s downloaded_media folder, used to show game artwork.\\nCurrently: $path",',
+    'description = "ES-DE\'s downloaded_media folder, used to show game artwork.\\nCurrently: $path",',
     'description = stringResource(R.string.onboarding_media_folder_description, path),',
 )
 source = source.replace(
-    '"ES-DE\\'s settings point at this path, but it doesn\\'t exist - choose the correct folder."',
+    '"ES-DE\'s settings point at this path, but it doesn\'t exist - choose the correct folder."',
     'stringResource(R.string.onboarding_media_folder_missing)',
 )
 dynamic_count = '"Found $' + '{scriptFiles.size} leftover script file(s) from an older " +'
