@@ -855,3 +855,32 @@ overlay_path = ROOT / "app/src/main/java/com/esde/companion/ui/widgets/edit/Edit
 source = overlay_path.read_text(encoding="utf-8").replace("widget.widgetType.label()", "widget.widgetType.localizedLabel()")
 overlay_path.write_text(source, encoding="utf-8")
 print("Localized settings category titles and widget catalog labels")
+
+
+# Setup folder permission and validation feedback. These status helpers are
+# Compose-localized because they are rendered directly by the settings screen.
+setup_path = ROOT / "app/src/main/java/com/esde/companion/ui/settings/SetupSettingsContent.kt"
+source = setup_path.read_text(encoding="utf-8")
+source = source.replace(
+    '''Text(
+                "All files access isn't currently granted - folder changes below " +
+                    "may not take effect until it's re-enabled in system Settings.
+            )''',
+    'Text(stringResource(R.string.setup_storage_permission_warning))',
+)
+source = source.replace('text = path ?: "Not set"', 'text = path ?: stringResource(R.string.not_set)')
+source = source.replace(
+    "private fun LogFolderValidation?.toStatusText(): String =",
+    "@Composable\nprivate fun LogFolderValidation?.toStatusText(): String =",
+)
+source = source.replace(
+    "private fun MediaFolderValidation?.toStatusText(): String =",
+    "@Composable\nprivate fun MediaFolderValidation?.toStatusText(): String =",
+)
+source = source.replace('is LogFolderValidation.FolderNotFound -> "Folder not found"', 'is LogFolderValidation.FolderNotFound -> stringResource(R.string.setup_folder_not_found)')
+source = source.replace('"settings/es_settings.xml found"', 'stringResource(R.string.setup_es_settings_found)')
+source = source.replace('"Folder found, but appears to be the incorrect folder"', 'stringResource(R.string.setup_incorrect_folder)')
+source = source.replace('is MediaFolderValidation.FolderNotFound -> "Folder not found"', 'is MediaFolderValidation.FolderNotFound -> stringResource(R.string.setup_folder_not_found)')
+source = source.replace('is MediaFolderValidation.FolderFound -> "Folder found"', 'is MediaFolderValidation.FolderFound -> stringResource(R.string.setup_folder_found)')
+setup_path.write_text(source, encoding="utf-8")
+print("Localized setup permission and folder validation feedback")
