@@ -32,7 +32,10 @@ jobs:
 
       - name: Check out upstream source
         run: |
-          git clone --depth 1 --branch master https://github.com/RobZombie9043/es-de-companion.git upstream
+          git init upstream
+          git -C upstream remote add origin https://github.com/RobZombie9043/es-de-companion.git
+          git -C upstream fetch --depth 1 origin 8789c5723e6aa553841f5f0f67840e1c03eff472
+          git -C upstream checkout --detach FETCH_HEAD
 
       - name: Apply verified Compose localization patches
         run: |

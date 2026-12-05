@@ -1368,3 +1368,95 @@ private fun LogoTransitionMode.displayLabel(): String =
     }""",
     'text = "A periodic light sweep across this widget",': "text = stringResource(R.string.widget_logo_glint_description),",
 })
+
+
+# Give the Chinese edition its own release identity while preserving the upstream
+# application ID and the upstream version as explicit build metadata.
+build_gradle = ROOT / "app/build.gradle.kts"
+replace_once(
+    build_gradle,
+    'versionCode = 38\\n        versionName = "1.1.2"',
+    'versionCode = 39\\n        versionName = "1.0.0-zh"\\n        buildConfigField("String", "UPSTREAM_VERSION", "\\\"1.1.2\\\"")',
+)
+print("Set Chinese edition version 1.0.0-zh (upstream 1.1.2)")
+
+# Point the in-app updater at this localization repository, not the upstream English app.
+updater = ROOT / "app/src/main/java/com/esde/companion/data/update/GitHubUpdateRepository.kt"
+replace_once(
+    updater,
+    'private const val GITHUB_OWNER = "RobZombie9043"\\nprivate const val GITHUB_REPO = "es-de-companion"',
+    'private const val GITHUB_OWNER = "chaosxplay"\\nprivate const val GITHUB_REPO = "ES-DE-Companion-Chinese"',
+)
+print("Redirected in-app update checks to the Chinese edition repository")
+
+# Show the localized edition, upstream baseline, and maintainer attribution beneath
+# the existing version label in the settings menu. Preserve the version-label Easter egg.
+menu = ROOT / "app/src/main/java/com/esde/companion/ui/main/LongPressSettingsMenu.kt"
+source = menu.read_text(encoding="utf-8")
+context_anchor = "import androidx.compose.ui.platform.LocalContext"
+if source.count(context_anchor) != 1:
+    raise SystemExit("Could not safely locate LongPressSettingsMenu Compose imports")
+source = source.replace(context_anchor, context_anchor + "\\nimport androidx.compose.ui.res.stringResource", 1)
+build_anchor = "import com.esde.companion.BuildConfig"
+if source.count(build_anchor) != 1:
+    raise SystemExit("Could not safely locate LongPressSettingsMenu BuildConfig import")
+source = source.replace(build_anchor, build_anchor + "\\nimport com.esde.companion.R", 1)
+old_version_block = """        Text(
+            text = "ES-DE Companion v${BuildConfig.VERSION_NAME}$debugSuffix",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {
+                            versionTapCount++
+                            if (versionTapCount >= EASTER_EGG_TAP_THRESHOLD) {
+                                versionTapCount = 0
+                                onEasterEggUnlocked()
+                            }
+                        },
+                    ),
+        )
+"""
+new_version_block = """        Text(
+            text = stringResource(R.string.localization_version_label, BuildConfig.VERSION_NAME, debugSuffix),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {
+                            versionTapCount++
+                            if (versionTapCount >= EASTER_EGG_TAP_THRESHOLD) {
+                                versionTapCount = 0
+                                onEasterEggUnlocked()
+                            }
+                        },
+                    ),
+        )
+        Text(
+            text = stringResource(R.string.localization_edition_line, BuildConfig.UPSTREAM_VERSION),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            text = stringResource(R.string.localization_author_line, "chaosxplay"),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+"""
+if source.count(old_version_block) != 1:
+    raise SystemExit("Could not safely locate the existing version label block")
+source = source.replace(old_version_block, new_version_block, 1)
+menu.write_text(source, encoding="utf-8")
+print("Added Chinese edition and maintainer information to the settings footer")

@@ -24,7 +24,7 @@ Traditional Chinese is maintained with Taiwan terminology and phrasing rather th
 - Onboarding, Thor-specific settings, backup and restore, widgets, sound/background music, game guides, and RetroAchievements-related screens have been covered.
 - In-app language selection supports Follow System, Simplified Chinese, Traditional Chinese, and English.
 - The user-tested preview build has been checked on an AYN Thor dual-screen handheld. The reported translation coverage is complete for the tested flows, with no significant issues found.
-- The optimized preview APK is approximately 7.5 MB.
+- The Chinese edition uses its own version number (1.0.0-zh), while recording upstream 1.1.2 as its source baseline. The optimized preview APK is approximately 7.5 MB.
 
 ### Get a preview APK
 
@@ -33,7 +33,7 @@ Traditional Chinese is maintained with Taiwan terminology and phrasing rather th
 3. Open a successful workflow run on the `localization/tooling` branch.
 4. Download the `esde-companion-chinese-preview` artifact.
 
-Preview artifacts are temporary and currently retained for **1 day**. Download the APK promptly after a successful run. These are preview builds, not versioned production releases.
+Preview artifacts are temporary and currently retained for **1 day**. The formal release workflow is configured to publish a signed APK under tag `v1.0.0-zh` after release signing secrets are configured. Download the APK promptly after a successful run. These are preview builds, not versioned production releases.
 
 ### Build notes
 
@@ -77,7 +77,7 @@ The preview workflow checks out the upstream `master` branch, applies the locali
 3. 打开 `localization/tooling` 分支上构建成功的记录。
 4. 下载名为 `esde-companion-chinese-preview` 的 artifact。
 
-预览构建产物目前只保留 **1 天**，请在构建成功后及时下载。该 APK 属于测试预览版，尚不是带正式版本号的稳定发行版。
+预览构建产物目前只保留 **1 天**，请在构建成功后及时下载。正式发行工作流已准备为 `v1.0.0-zh` 发布签名 APK；需先配置发行签名密钥。
 
 ### 构建说明
 
@@ -112,7 +112,7 @@ The preview workflow checks out the upstream `master` branch, applies the locali
 - 已涵蓋初始設定、Thor 專屬設定、備份與還原、小工具、背景音樂與音效、遊戲指南及 RetroAchievements 相關頁面。
 - 應用程式內支援「跟隨系統」、「簡體中文」、「繁體中文」及「English」語言切換。
 - 目前預覽版本已在 AYN Thor 雙螢幕掌機上實機測試；已測試流程的翻譯涵蓋完整，暫未發現明顯問題。
-- 最佳化後的預覽 APK 約 7.5 MB。
+- 中文版採用獨立版本號 1.0.0-zh，並註明上游基線為 1.1.2。最佳化後的預覽 APK 約 7.5 MB。
 
 ### 取得預覽 APK
 
@@ -121,7 +121,7 @@ The preview workflow checks out the upstream `master` branch, applies the locali
 3. 開啟 `localization/tooling` 分支上建置成功的紀錄。
 4. 下載名為 `esde-companion-chinese-preview` 的 artifact。
 
-預覽建置產物目前僅保留 **1 天**，請在建置成功後儘速下載。此 APK 為測試預覽版，尚非具有正式版本號的穩定發行版。
+預覽建置產物目前僅保留 **1 天**，請在建置成功後儘速下載。正式發行工作流程已準備以 `v1.0.0-zh` 發布簽章 APK；需先設定發行簽章金鑰。
 
 ### 上游與授權
 

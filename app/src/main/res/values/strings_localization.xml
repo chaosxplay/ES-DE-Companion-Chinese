@@ -402,4 +402,7 @@
     <string name="widget_scale">Scale</string>
     <string name="widget_logo_glint_description">A periodic light sweep across this widget.</string>
     <string name="none">None</string>
+    <string name="localization_version_label">ES-DE Companion v%1$s%2$s</string>
+    <string name="localization_edition_line">Chinese community edition · based on upstream v%1$s</string>
+    <string name="localization_author_line">Localization &amp; maintenance: %1$s</string>
 </resources>

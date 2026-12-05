@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ES-DE Companion</string>
+    <string name="app_name">ES-DE Companion 中文版</string>
     <string name="thor_accessibility_service_description">当上盖唤醒保护检测到 Thor 上盖已关闭时，允许 ES-DE Companion 锁定屏幕；检测前台应用以便自动帧率模式切换刷新率；检测持续按住的返回键以供任务终止器使用；并拦截音量按键以实现音量同步。不会检查、记录或操作屏幕内容。</string>
     <string name="main_menu">主菜单</string>
     <string name="app_drawer">应用抽屉</string>
@@ -404,4 +404,7 @@
     <string name="widget_scale">缩放</string>
     <string name="widget_logo_glint_description">周期性地在此小组件上扫过一道高光。</string>
     <string name="none">无</string>
+    <string name="localization_version_label">ES-DE Companion v%1$s%2$s</string>
+    <string name="localization_edition_line">中文版 · 基于上游 v%1$s</string>
+    <string name="localization_author_line">汉化与维护：%1$s</string>
 </resources>

@@ -1,25 +1,30 @@
 # Release notes
 
-## Preview baseline — 2026-12-05
+## ES-DE Companion Chinese Edition v1.0.0
 
-This is the first user-tested localization preview baseline. It is not a tagged stable release.
+- Chinese edition version: `1.0.0-zh` (Android version code 39)
+- Upstream baseline: ES-DE Companion 1.1.2
+- Upstream commit: `8789c5723e6aa553841f5f0f67840e1c03eff472`
+- Maintainer: `chaosxplay`
+
+### Languages
+- English fallback
+- Simplified Chinese (`zh-CN`)
+- Taiwan Traditional Chinese (`zh-TW`)
 
 ### Included
-
-- English fallback, Simplified Chinese, and Taiwan Traditional Chinese.
 - In-app language selection: Follow System, 简体中文, 繁體中文, and English.
 - Localized onboarding, main navigation, settings, Thor-specific options, backup/restore, widgets, sound/background music, game guides, and RetroAchievements-related screens.
-- Source patch tooling and a GitHub Actions workflow for optimized release APK previews.
+- Chinese edition/version attribution in the settings menu.
+- In-app update checks point to the Chinese edition repository.
 
 ### Validation
+- Preview build tested on an AYN Thor dual-screen handheld.
+- The user reported complete translations in tested flows with no significant issues.
+- Optimized preview APK size reported at approximately 7.5 MB.
 
-- GitHub Actions run: [47488166378](https://github.com/chaosxplay/ES-DE-Companion-Chinese/actions/runs/47488166378)
-- Commit: [29322fbe5e26a5f45ed5f28b29fec60784302698](https://github.com/chaosxplay/ES-DE-Companion-Chinese/commit/29322fbe5e26a5f45ed5f28b29fec60784302698)
-- Device validation: AYN Thor dual-screen handheld; the user reported complete translations in tested flows and no significant issues.
-- Reported optimized APK size: approximately 7.5 MB.
-
-### Notes
-
-- Preview artifacts are retained for one day.
-- The build workflow currently checks out upstream master by branch name; this preview is not yet a reproducible, pinned-source release.
-- No formal project version or public stable release tag has been assigned.
+### Installation and update notes
+- This edition retains the upstream application ID `com.esde.companion`.
+- The formal release APK must be signed with the project's stable release keystore.
+- Preview APKs use the GitHub Actions runner's debug signing identity and are not suitable as the long-term update signing identity. Installing the signed formal release over a preview build may require uninstalling the preview first; back up app settings before switching.
+- Keep the release keystore and its passwords private. Never commit them to this repository.

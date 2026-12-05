@@ -57,7 +57,7 @@ Continue checking less frequently used dialogs, edge cases, and newly introduced
 - The optimized APK size is approximately 7.5 MB according to the device test report.
 - GitHub Actions run 47488166378 for commit 29322fbe5e26a5f45ed5f28b29fec60784302698 completed successfully and uploaded the `esde-companion-chinese-preview` artifact.
 - Preview artifacts currently expire after one day.
-- The preview workflow checks out upstream `master` by branch name. Pinning and recording the upstream commit is a remaining reproducibility improvement.
+- The Chinese edition version is `1.0.0-zh` (version code 39), based on upstream release 1.1.2 at commit `8789c5723e6aa553841f5f0f67840e1c03eff472`. Both preview and formal release workflows now use this pinned source. The formal release workflow requires a stable signing keystore supplied through GitHub Actions repository secrets.
 - A formal version number, signed distribution process, and public stable release have not yet been established.
 
 ## Remaining release-readiness work
