@@ -1110,3 +1110,318 @@ if gradle_source.count(release_signing) != 1:
     raise SystemExit("Could not safely configure preview signing in app/build.gradle.kts")
 gradle_file.write_text(gradle_source.replace(release_signing, release_signing_preview), encoding="utf-8")
 print("Configured optimized release preview signing")
+
+
+# Second-pass UI localization requested from device testing: category headers, settings
+# selectors/descriptions, audio options, Thor pickers, and widget editor menus.
+category_path = ROOT / "app/src/main/java/com/esde/companion/ui/settings/SettingsCategory.kt"
+category_source = category_path.read_text(encoding="utf-8")
+category_imports = [
+    "import androidx.compose.runtime.Composable",
+    "import androidx.compose.ui.res.stringResource",
+    "import com.esde.companion.R",
+]
+for import_line in category_imports:
+    if import_line not in category_source:
+        package_match = re.search(r"(?m)^package [^\n]+\n", category_source)
+        if package_match is None:
+            raise SystemExit("Could not locate SettingsCategory package declaration")
+        category_source = category_source[:package_match.end()] + "\n" + import_line + "\n" + category_source[package_match.end():]
+category_extensions = '''
+@Composable
+internal fun SettingsCategory.localizedTitle(): String =
+    when (this) {
+        SettingsCategory.Widgets -> stringResource(R.string.category_widgets_title)
+        SettingsCategory.UI -> stringResource(R.string.category_ui_title)
+        SettingsCategory.AppDrawer -> stringResource(R.string.category_drawer_title)
+        SettingsCategory.GameGuides -> stringResource(R.string.category_guides_title)
+        SettingsCategory.RetroAchievements -> stringResource(R.string.category_ra_title)
+        SettingsCategory.Sound -> stringResource(R.string.category_sound_title)
+        SettingsCategory.Other -> stringResource(R.string.category_other_title)
+        SettingsCategory.Setup -> stringResource(R.string.category_setup_title)
+        SettingsCategory.Thor -> stringResource(R.string.category_thor_title)
+    }
+
+@Composable
+internal fun SettingsCategory.localizedDescription(): String =
+    when (this) {
+        SettingsCategory.Widgets -> stringResource(R.string.category_widgets_description)
+        SettingsCategory.UI -> stringResource(R.string.category_ui_description)
+        SettingsCategory.AppDrawer -> stringResource(R.string.category_drawer_description)
+        SettingsCategory.GameGuides -> stringResource(R.string.category_guides_description)
+        SettingsCategory.RetroAchievements -> stringResource(R.string.category_ra_description)
+        SettingsCategory.Sound -> stringResource(R.string.category_sound_description)
+        SettingsCategory.Other -> stringResource(R.string.category_other_description)
+        SettingsCategory.Setup -> stringResource(R.string.category_setup_description)
+        SettingsCategory.Thor -> stringResource(R.string.category_thor_description)
+    }
+'''
+if "SettingsCategory.localizedTitle()" not in category_source:
+    category_source += "\n" + category_extensions
+category_path.write_text(category_source, encoding="utf-8")
+print("Added localized settings category titles and descriptions")
+
+patch_compose_file("ui/main/LongPressSettingsMenu.kt", {
+    "is MenuPage.Category -> current.category.title": "is MenuPage.Category -> current.category.localizedTitle()",
+})
+patch_compose_file("ui/settings/SettingsShared.kt", {
+    "SettingsLabel(icon = category.icon, text = category.title)": "SettingsLabel(icon = category.icon, text = category.localizedTitle())",
+    "Text(text = category.description, style = MaterialTheme.typography.bodySmall)": "Text(text = category.localizedDescription(), style = MaterialTheme.typography.bodySmall)",
+    'text = "Quit Companion App",': "text = stringResource(R.string.quit_companion_app),",
+})
+patch_compose_file("ui/settings/GameGuidesSettingsContent.kt", {
+    'title = "Add Guide",': "title = stringResource(R.string.guides_add_guide),",
+    'description = "Pick a system and game, then import a file or browse GameFAQs to find one.",': "description = stringResource(R.string.guides_add_guide_description),",
+    'buttonLabel = "Add Guide",': "buttonLabel = stringResource(R.string.guides_add_guide),",
+    '''"When Game Playing Behavior is set to Guide and the current game has no downloaded " +
+                "guide, show its manual instead."''': "stringResource(R.string.guides_manual_fallback_description)",
+    'title = "Load game manual on game start when no guide is available",': "title = stringResource(R.string.guides_manual_fallback_title),",
+    "description = manualFallbackDescription,": "description = manualFallbackDescription,",
+    'title = "Update on Screensaver",': "title = stringResource(R.string.guides_update_screensaver),",
+    'description = "Switch the open Library to the screensaver\\'s game while it\\'s active.",': "description = stringResource(R.string.guides_update_screensaver_description),",
+    'title = "Downloaded Guides",': "title = stringResource(R.string.guides_downloaded),",
+    'description = "Browse every guide saved for offline reading, organized by system and game.",': "description = stringResource(R.string.guides_downloaded_description),",
+    'buttonLabel = "Browse Downloaded Guides",': "buttonLabel = stringResource(R.string.guides_browse_downloaded),",
+    'title = "Clear Storage",': "title = stringResource(R.string.guides_clear_storage),",
+    'description = "Removes every guide saved for offline reading, across all games.",': "description = stringResource(R.string.guides_clear_storage_description),",
+    'buttonLabel = "Clear All Downloaded Guides",': "buttonLabel = stringResource(R.string.guides_clear_all_downloaded),",
+    'title = { Text("Clear all downloaded guides?") },': "title = { Text(stringResource(R.string.guides_clear_confirm_title)) },",
+    'Text("This removes every guide saved for offline reading, across all games. This can\\'t be undone.")': "Text(stringResource(R.string.guides_clear_confirm_message))",
+    'Text("Clear All")': "Text(stringResource(R.string.guides_clear_all))",
+    'Text("Cancel")': "Text(stringResource(R.string.cancel))",
+})
+patch_compose_file("ui/settings/SoundSettingsContent.kt", {
+    'SettingsLabel(icon = Icons.Filled.Movie, text = "Volume During Video Playback")': "SettingsLabel(icon = Icons.Filled.Movie, text = stringResource(R.string.sound_volume_video))",
+    "SegmentedButtonLabel(mode.label)": "SegmentedButtonLabel(mode.localizedLabel())",
+    '''private val MusicDuckingMode.label: String
+    get() =
+        when (this) {
+            MusicDuckingMode.Unchanged -> "Unchanged"
+            MusicDuckingMode.LowerVolume -> "Lower"
+            MusicDuckingMode.Pause -> "Pause"
+        }''': '''@Composable
+private fun MusicDuckingMode.localizedLabel(): String =
+    when (this) {
+        MusicDuckingMode.Unchanged -> stringResource(R.string.sound_unchanged)
+        MusicDuckingMode.LowerVolume -> stringResource(R.string.sound_lower)
+        MusicDuckingMode.Pause -> stringResource(R.string.sound_pause)
+    }''',
+})
+patch_compose_file("ui/settings/ThorSettingsContent.kt", {
+    'ThorAppPickerNavigationRow(label = "Choose Trigger Apps",': "ThorAppPickerNavigationRow(label = stringResource(R.string.thor_choose_trigger_apps),",
+    'ThorAppPickerNavigationRow(label = "Choose Excluded Apps",': "ThorAppPickerNavigationRow(label = stringResource(R.string.thor_choose_excluded_apps),",
+    'Text(text = "Force-Quit Target", style = MaterialTheme.typography.labelLarge)': "Text(text = stringResource(R.string.thor_force_quit_target), style = MaterialTheme.typography.labelLarge)",
+    "Text(text = selected.label, style = MaterialTheme.typography.bodyMedium)": "Text(text = selected.localizedLabel(), style = MaterialTheme.typography.bodyMedium)",
+    "text = { Text(option.label) },": "text = { Text(option.localizedLabel()) },",
+    "SegmentedButtonLabel(option.label)": "SegmentedButtonLabel(option.localizedLabel())",
+    '''private val TaskKillerTarget.label: String
+    get() =
+        when (this) {
+            TaskKillerTarget.FocusApp -> "Focus App"
+            TaskKillerTarget.ThisScreen -> "This Screen"
+            TaskKillerTarget.OtherScreen -> "Other Screen"
+            TaskKillerTarget.Both -> "Both Screens"
+        }''': '''@Composable
+private fun TaskKillerTarget.localizedLabel(): String =
+    when (this) {
+        TaskKillerTarget.FocusApp -> stringResource(R.string.thor_focus_app)
+        TaskKillerTarget.ThisScreen -> stringResource(R.string.this_screen)
+        TaskKillerTarget.OtherScreen -> stringResource(R.string.other_screen)
+        TaskKillerTarget.Both -> stringResource(R.string.thor_both_screens)
+    }''',
+    '''private val VolumeSyncMode?.label: String
+    get() =
+        when (this) {
+            null -> "Default"
+            VolumeSyncMode.Linked -> "Synced"
+            VolumeSyncMode.FollowFocus -> "Focus"
+        }''': '''@Composable
+private fun VolumeSyncMode?.localizedLabel(): String =
+    when (this) {
+        null -> stringResource(R.string.thor_default)
+        VolumeSyncMode.Linked -> stringResource(R.string.thor_synced)
+        VolumeSyncMode.FollowFocus -> stringResource(R.string.thor_focus)
+    }''',
+    "SegmentedButtonLabel(option.label)": "SegmentedButtonLabel(option.localizedLabel())",
+    'null -> "Volume buttons use standard system behavior."': "null -> stringResource(R.string.thor_volume_standard)",
+    'VolumeSyncMode.Linked -> "Volume buttons control both screens together."': "VolumeSyncMode.Linked -> stringResource(R.string.thor_volume_linked)",
+    'VolumeSyncMode.FollowFocus -> "Volume buttons control the screen currently in focus."': "VolumeSyncMode.FollowFocus -> stringResource(R.string.thor_volume_follow_focus)",
+})
+patch_compose_file("ui/settings/UISettingsContent.kt", {
+    'Text(text = "Launch App On", style = MaterialTheme.typography.labelLarge)': "Text(text = stringResource(R.string.launch_app_on), style = MaterialTheme.typography.labelLarge)",
+    "SegmentedButtonLabel(target.label)": "SegmentedButtonLabel(target.localizedLabel())",
+    "Text(text = selected.label, style = MaterialTheme.typography.bodyMedium)": "Text(text = selected.localizedLabel(), style = MaterialTheme.typography.bodyMedium)",
+    "Text(option.label)": "Text(option.localizedLabel())",
+    "SegmentedButtonLabel(behavior.label)": "SegmentedButtonLabel(behavior.localizedLabel())",
+    "SegmentedButtonLabel(theme.label)": "SegmentedButtonLabel(theme.localizedLabel())",
+    'SettingsLabel(icon = Icons.Filled.Palette, text = "Theme")': "SettingsLabel(icon = Icons.Filled.Palette, text = stringResource(R.string.ui_theme))",
+    'title = "Top Left",': "title = stringResource(R.string.top_left),",
+    'title = "Top Right",': "title = stringResource(R.string.top_right),",
+    'title = "Bottom Left",': "title = stringResource(R.string.bottom_left),",
+    'title = "Bottom Right",': "title = stringResource(R.string.bottom_right),",
+    '''private val GameLaunchDisplayTarget.label: String
+    get() =
+        when (this) {
+            GameLaunchDisplayTarget.ThisScreen -> "This Screen"
+            GameLaunchDisplayTarget.OtherScreen -> "Other Screen"
+        }''': '''@Composable
+private fun GameLaunchDisplayTarget.localizedLabel(): String =
+    when (this) {
+        GameLaunchDisplayTarget.ThisScreen -> stringResource(R.string.this_screen)
+        GameLaunchDisplayTarget.OtherScreen -> stringResource(R.string.other_screen)
+    }''',
+    '''private val ScreenBehavior.label: String
+    get() =
+        when (this) {
+            ScreenBehavior.Nothing -> "On"
+            ScreenBehavior.Dim -> "Dim"
+            ScreenBehavior.Black -> "Off"
+            ScreenBehavior.GameManual -> "Manual"
+            ScreenBehavior.GameGuide -> "Guide"
+        }''': '''@Composable
+private fun ScreenBehavior.localizedLabel(): String =
+    when (this) {
+        ScreenBehavior.Nothing -> stringResource(R.string.ui_screen_on)
+        ScreenBehavior.Dim -> stringResource(R.string.ui_screen_dim)
+        ScreenBehavior.Black -> stringResource(R.string.ui_screen_off)
+        ScreenBehavior.GameManual -> stringResource(R.string.ui_screen_manual)
+        ScreenBehavior.GameGuide -> stringResource(R.string.ui_screen_guide)
+    }''',
+    '''private val FabType.label: String
+    get() =
+        when (this) {
+            FabType.Music -> "Music"
+            FabType.Settings -> "Main Menu"
+            FabType.GameManual -> "Manual"
+            FabType.AppDrawer -> "App Drawer"
+            FabType.CustomApp -> "App"
+            FabType.RetroAchievements -> "Achievements"
+            FabType.Clock -> "Clock"
+            FabType.SystemStatus -> "System Status"
+            FabType.ClockAndSystemStatus -> "Clock & Status"
+            FabType.GameGuides -> "Game Guides"
+            FabType.None -> "None"
+        }''': '''@Composable
+private fun FabType.localizedLabel(): String =
+    when (this) {
+        FabType.Music -> stringResource(R.string.fab_music)
+        FabType.Settings -> stringResource(R.string.fab_main_menu)
+        FabType.GameManual -> stringResource(R.string.fab_manual)
+        FabType.AppDrawer -> stringResource(R.string.fab_app_drawer)
+        FabType.CustomApp -> stringResource(R.string.fab_app)
+        FabType.RetroAchievements -> stringResource(R.string.fab_achievements)
+        FabType.Clock -> stringResource(R.string.fab_clock)
+        FabType.SystemStatus -> stringResource(R.string.fab_system_status)
+        FabType.ClockAndSystemStatus -> stringResource(R.string.fab_clock_status)
+        FabType.GameGuides -> stringResource(R.string.fab_game_guides)
+        FabType.None -> stringResource(R.string.none)
+    }''',
+    '''private val ThemePreference.label: String
+    get() =
+        when (this) {
+            ThemePreference.Auto -> "Auto"
+            ThemePreference.Light -> "Light"
+            ThemePreference.Dark -> "Dark"
+        }''': '''@Composable
+private fun ThemePreference.localizedLabel(): String =
+    when (this) {
+        ThemePreference.Auto -> stringResource(R.string.theme_auto)
+        ThemePreference.Light -> stringResource(R.string.theme_light)
+        ThemePreference.Dark -> stringResource(R.string.theme_dark)
+    }''',
+})
+patch_compose_file("ui/widgets/edit/EditWidgetsOverlay.kt", {
+    'StateGroup.System -> "System Canvas"': "StateGroup.System -> stringResource(R.string.widget_system_canvas)",
+    'StateGroup.Playing -> "Game Canvas"': "StateGroup.Playing -> stringResource(R.string.widget_game_canvas)",
+    "private fun StateGroup.displayLabel(): String =": "@Composable\nprivate fun StateGroup.displayLabel(): String =",
+    'Text(text = "No widgets yet - open options to add one",': "Text(text = stringResource(R.string.widget_empty_state),",
+    'contentDescription = "Widget options"': "contentDescription = stringResource(R.string.widget_options)",
+    'Text("Add Widget")': "Text(stringResource(R.string.widget_add))",
+    'Text("Configure Widget")': "Text(stringResource(R.string.widget_configure))",
+    'Text("Move Forwards")': "Text(stringResource(R.string.widget_move_forward))",
+    'Text("Move Backwards")': "Text(stringResource(R.string.widget_move_backward))",
+    'Text("Remove Widget")': "Text(stringResource(R.string.widget_remove))",
+    'Text("Done")': "Text(stringResource(R.string.done))",
+})
+patch_compose_file("ui/widgets/edit/WidgetTypeDialogs.kt", {
+    'is WidgetType.SystemLogo -> "System Logo"': "is WidgetType.SystemLogo -> stringResource(R.string.widget_system_logo)",
+    'is WidgetType.SystemImage -> "System Image"': "is WidgetType.SystemImage -> stringResource(R.string.widget_system_image)",
+    'is WidgetType.CustomImage -> "Custom Image"': "is WidgetType.CustomImage -> stringResource(R.string.widget_custom_image)",
+    'is WidgetType.ColorBackground -> "Color Background"': "is WidgetType.ColorBackground -> stringResource(R.string.widget_color_background)",
+    'is WidgetType.GameDescription -> "Description"': "is WidgetType.GameDescription -> stringResource(R.string.widget_description)",
+    'is WidgetType.Rating -> "Rating"': "is WidgetType.Rating -> stringResource(R.string.widget_rating)",
+    'is WidgetType.Video -> "Video"': "is WidgetType.Video -> stringResource(R.string.widget_video)",
+    'is WidgetType.AchievementSummary -> "Achievements"': "is WidgetType.AchievementSummary -> stringResource(R.string.ra_achievements)",
+    'is WidgetType.PlaytimeStats -> "Time To Beat"': "is WidgetType.PlaytimeStats -> stringResource(R.string.widget_time_to_beat)",
+    'MediaType.FanArt -> "Random Game Fanart"': "MediaType.FanArt -> stringResource(R.string.widget_random_game_fanart)",
+    'MediaType.Screenshots -> "Random Game Screenshot"': "MediaType.Screenshots -> stringResource(R.string.widget_random_game_screenshot)",
+    'MediaType.Marquees -> "Marquee"': "MediaType.Marquees -> stringResource(R.string.widget_marquee)",
+    'MediaType.Covers -> "Box Cover"': "MediaType.Covers -> stringResource(R.string.widget_box_cover)",
+    'MediaType.ThreeDBoxes -> "3D Box"': "MediaType.ThreeDBoxes -> stringResource(R.string.widget_3d_box)",
+    'MediaType.MixImages -> "Mix Image"': "MediaType.MixImages -> stringResource(R.string.widget_mix_image)",
+    'MediaType.Screenshots -> "Screenshot"': "MediaType.Screenshots -> stringResource(R.string.widget_screenshot)",
+    'MediaType.FanArt -> "Fan Art"': "MediaType.FanArt -> stringResource(R.string.widget_fan_art)",
+    'MediaType.TitleScreens -> "Title Screen"': "MediaType.TitleScreens -> stringResource(R.string.widget_title_screen)",
+    'MediaType.BackCovers -> "Box Back Cover"': "MediaType.BackCovers -> stringResource(R.string.widget_back_cover)",
+    'MediaType.PhysicalMedia -> "Physical Media"': "MediaType.PhysicalMedia -> stringResource(R.string.widget_physical_media)",
+    "internal fun WidgetType.label(): String =": "@Composable\ninternal fun WidgetType.localizedLabel(): String =",
+    "private fun MediaType.systemWidgetLabel(): String =": "@Composable\nprivate fun MediaType.systemWidgetLabel(): String =",
+    "private fun MediaType.gameWidgetLabel(): String =": "@Composable\nprivate fun MediaType.gameWidgetLabel(): String =",
+    "mediaType.systemWidgetLabel()": "mediaType.systemWidgetLabel()",
+    "mediaType.gameWidgetLabel()": "mediaType.gameWidgetLabel()",
+    "text = widgetType.label(),": "text = widgetType.localizedLabel(),",
+    'Text("Add Widget")': "Text(stringResource(R.string.widget_add))",
+    'Text("Cancel")': "Text(stringResource(R.string.cancel))",
+    'Text("Configure Widget")': "Text(stringResource(R.string.widget_configure))",
+    'Text("Done")': "Text(stringResource(R.string.done))",
+})
+patch_compose_file("ui/widgets/edit/WidgetImageConfigControls.kt", {
+    'Text(text = "Image",': "Text(text = stringResource(R.string.widget_image),",
+    'else "No image chosen"': "else stringResource(R.string.widget_no_image_chosen)",
+    '"Change Image" else "Choose Image"': 'stringResource(R.string.widget_change_image) else stringResource(R.string.widget_choose_image)',
+    'ScaleMode.Fit -> "Contain"': "ScaleMode.Fit -> stringResource(R.string.widget_contain)",
+    'ScaleMode.Fill -> "Cover"': "ScaleMode.Fill -> stringResource(R.string.widget_cover)",
+    'Text(text = "Image Scaling",': "Text(text = stringResource(R.string.widget_image_scaling),",
+    'Text(text = "Pan & Zoom",': "Text(text = stringResource(R.string.widget_pan_zoom),",
+    'Text(text = "Fallback Artwork",': "Text(text = stringResource(R.string.widget_fallback_artwork),",
+    "private fun ScaleMode.displayLabel(): String =": "@Composable\nprivate fun ScaleMode.displayLabel(): String =",
+})
+patch_compose_file("ui/widgets/edit/WidgetVideoConfigControls.kt", {
+    'Text(text = "Audio",': "Text(text = stringResource(R.string.widget_audio),",
+    'Text(text = "Loop",': "Text(text = stringResource(R.string.widget_loop),",
+    'Text(text = "Letterbox Bars",': "Text(text = stringResource(R.string.widget_letterbox_bars),",
+    'PillarboxMode.Black -> "Black"': "PillarboxMode.Black -> stringResource(R.string.widget_black)",
+    'PillarboxMode.Transparent -> "Transparent"': "PillarboxMode.Transparent -> stringResource(R.string.widget_transparent)",
+    "private fun PillarboxMode.displayLabel(): String =": "@Composable\nprivate fun PillarboxMode.displayLabel(): String =",
+    'Text(text = "Render Above UI",': "Text(text = stringResource(R.string.widget_render_above_ui),",
+    'text = "Draws over FABs, the App Dock, and App Drawer instead of behind them",': "text = stringResource(R.string.widget_render_above_ui_description),",
+})
+patch_compose_file("ui/widgets/edit/WidgetTextConfigControls.kt", {
+    'Text(text = "Text Color",': "Text(text = stringResource(R.string.widget_text_color),",
+    'Text(text = "Background Color",': "Text(text = stringResource(R.string.widget_background_color),",
+    'ColorSwatchPicker(\n            label = "Text Color",': "ColorSwatchPicker(\n            label = stringResource(R.string.widget_text_color),",
+    'ColorSwatchPicker(\n            label = "Background Color",': "ColorSwatchPicker(\n            label = stringResource(R.string.widget_background_color),",
+    'Text(text = "Mode",': "Text(text = stringResource(R.string.widget_mode),",
+    'PlaytimeStatsMode.Casual -> "Casual"': "PlaytimeStatsMode.Casual -> stringResource(R.string.widget_casual)",
+    'PlaytimeStatsMode.Hardcore -> "Hardcore"': "PlaytimeStatsMode.Hardcore -> stringResource(R.string.widget_hardcore)",
+    "private fun PlaytimeStatsMode.displayLabel(): String =": "@Composable\nprivate fun PlaytimeStatsMode.displayLabel(): String =",
+    'NoRatingBehavior.Hide -> "Hide Widget"': "NoRatingBehavior.Hide -> stringResource(R.string.widget_hide_widget)",
+    'NoRatingBehavior.ShowEmptyStars -> "Show Empty"': "NoRatingBehavior.ShowEmptyStars -> stringResource(R.string.widget_show_empty)",
+    "private fun NoRatingBehavior.displayLabel(): String =": "@Composable\nprivate fun NoRatingBehavior.displayLabel(): String =",
+    'Text(text = "No Rating Behavior",': "Text(text = stringResource(R.string.widget_no_rating_behavior),",
+    'label = "Star Fill Color",': "label = stringResource(R.string.widget_star_fill_color),",
+    'label = "Star Outline Color",': "label = stringResource(R.string.widget_star_outline_color),",
+})
+patch_compose_file("ui/widgets/edit/WidgetTransitionConfigControls.kt", {
+    'Text(text = "Image Transitions",': "Text(text = stringResource(R.string.widget_image_transitions),",
+    'ImageTransitionMode.None -> "None"': "ImageTransitionMode.None -> stringResource(R.string.none)",
+    'ImageTransitionMode.Fade -> "Fade"': "ImageTransitionMode.Fade -> stringResource(R.string.widget_fade)",
+    "private fun ImageTransitionMode.displayLabel(): String =": "@Composable\nprivate fun ImageTransitionMode.displayLabel(): String =",
+    'Text(text = "Logo Transitions",': "Text(text = stringResource(R.string.widget_logo_transitions),",
+    'LogoTransitionMode.None -> "None"': "LogoTransitionMode.None -> stringResource(R.string.none)",
+    'LogoTransitionMode.Slide -> "Slide"': "LogoTransitionMode.Slide -> stringResource(R.string.widget_slide)",
+    'LogoTransitionMode.Scale -> "Scale"': "LogoTransitionMode.Scale -> stringResource(R.string.widget_scale)",
+    "private fun LogoTransitionMode.displayLabel(): String =": "@Composable\nprivate fun LogoTransitionMode.displayLabel(): String =",
+    'Text(text = "Logo Glint",': "Text(text = stringResource(R.string.widget_logo_glint),",
+    'text = "A periodic light sweep across this widget",': "text = stringResource(R.string.widget_logo_glint_description),",
+})
