@@ -1375,8 +1375,8 @@ private fun LogoTransitionMode.displayLabel(): String =
 build_gradle = ROOT / "app/build.gradle.kts"
 replace_once(
     build_gradle,
-    'versionCode = 38\\n        versionName = "1.1.2"',
-    'versionCode = 39\\n        versionName = "1.0.0-zh"\\n        buildConfigField("String", "UPSTREAM_VERSION", "\\\"1.1.2\\\"")',
+    'versionCode = 38\n        versionName = "1.1.2"',
+    'versionCode = 39\n        versionName = "1.0.0-zh"\n        buildConfigField("String", "UPSTREAM_VERSION", "\\\"1.1.2\\\"")',
 )
 print("Set Chinese edition version 1.0.0-zh (upstream 1.1.2)")
 
@@ -1384,8 +1384,8 @@ print("Set Chinese edition version 1.0.0-zh (upstream 1.1.2)")
 updater = ROOT / "app/src/main/java/com/esde/companion/data/update/GitHubUpdateRepository.kt"
 replace_once(
     updater,
-    'private const val GITHUB_OWNER = "RobZombie9043"\\nprivate const val GITHUB_REPO = "es-de-companion"',
-    'private const val GITHUB_OWNER = "chaosxplay"\\nprivate const val GITHUB_REPO = "ES-DE-Companion-Chinese"',
+    'private const val GITHUB_OWNER = "RobZombie9043"\nprivate const val GITHUB_REPO = "es-de-companion"',
+    'private const val GITHUB_OWNER = "chaosxplay"\nprivate const val GITHUB_REPO = "ES-DE-Companion-Chinese"',
 )
 print("Redirected in-app update checks to the Chinese edition repository")
 
@@ -1396,11 +1396,11 @@ source = menu.read_text(encoding="utf-8")
 context_anchor = "import androidx.compose.ui.platform.LocalContext"
 if source.count(context_anchor) != 1:
     raise SystemExit("Could not safely locate LongPressSettingsMenu Compose imports")
-source = source.replace(context_anchor, context_anchor + "\\nimport androidx.compose.ui.res.stringResource", 1)
+source = source.replace(context_anchor, context_anchor + "\nimport androidx.compose.ui.res.stringResource", 1)
 build_anchor = "import com.esde.companion.BuildConfig"
 if source.count(build_anchor) != 1:
     raise SystemExit("Could not safely locate LongPressSettingsMenu BuildConfig import")
-source = source.replace(build_anchor, build_anchor + "\\nimport com.esde.companion.R", 1)
+source = source.replace(build_anchor, build_anchor + "\nimport com.esde.companion.R", 1)
 old_version_block = """        Text(
             text = "ES-DE Companion v${BuildConfig.VERSION_NAME}$debugSuffix",
             style = MaterialTheme.typography.bodySmall,
