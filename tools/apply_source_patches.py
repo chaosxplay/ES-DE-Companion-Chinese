@@ -381,12 +381,12 @@ for relative, translations in settings_patches.items():
             raise SystemExit(f"Could not locate package declaration in {path}")
         source = source[:package_end + 1] + import_line + "\nimport com.esde.companion.R\n" + source[package_end + 1:]
     if relative == "ui/settings/ThorSettingsContent.kt":
-        source = source.replace("private fun calibrationStatusText(", "@Composable\\nprivate fun calibrationStatusText(")
+        source = source.replace("private fun calibrationStatusText(", "@Composable\nprivate fun calibrationStatusText(")
         dynamic_old = '"Sensor calibrated (${calibration.sensorName})"'
         if dynamic_old in source:
             source = source.replace(dynamic_old, "stringResource(R.string.thor_sensor_calibrated, calibration.sensorName)")
     if relative == "ui/settings/OtherSettingsContent.kt":
-        source = source.replace("private fun UpdateCheckResult.statusText(): String =", "@Composable\\nprivate fun UpdateCheckResult.statusText(): String =")
+        source = source.replace("private fun UpdateCheckResult.statusText(): String =", "@Composable\nprivate fun UpdateCheckResult.statusText(): String =")
     for literal, resource_name in translations.items():
         old = '"' + literal + '"'
         count = source.count(old)
