@@ -1,54 +1,88 @@
-# Release signing setup
+# Release signing setup (GitHub-only workflow)
 
-The preview workflow is intended for testing. Its APK is signed with the temporary Android Debug certificate generated on the GitHub runner. A formal release must use one stable private keystore for every future version.
+No local Git clone or Android development environment is required. The repository includes a manual GitHub Actions workflow that creates the Android signing keystore on a temporary GitHub-hosted runner and uploads only an encrypted archive.
 
-## 1. Create a release keystore on Windows
+## 1. Set an export-encryption password
 
-Run this in PowerShell on a computer where Java's `keytool` is available:
+Open [Repository Settings → Secrets and variables → Actions](https://github.com/chaosxplay/ES-DE-Companion-Chinese/settings/secrets/actions) and add a repository secret:
 
-```powershell
-keytool -genkeypair -v -keystore esde-companion-chinese-release.jks -alias esdecompanion -keyalg RSA -keysize 4096 -validity 10000
+- Name: `KEYSTORE_EXPORT_PASSWORD`
+- Value: a unique, strong password of at least 20 characters
+
+This password encrypts the one-time download bundle. Keep it until you have decrypted the artifact. Do not reuse your GitHub account password.
+
+## 2. Run the key-generation workflow
+
+1. Open [Actions → Generate encrypted Android release keystore](https://github.com/chaosxplay/ES-DE-Companion-Chinese/actions/workflows/generate-release-keystore.yml).
+2. Click **Run workflow**.
+3. Select branch `main` and run it.
+4. Wait for the workflow to complete successfully.
+5. Open that run and download the artifact named `encrypted-esde-companion-release-keystore`.
+
+The artifact contains only an AES-256 encrypted ZIP. The temporary runner removes the plaintext keystore and credentials before the artifact is uploaded. The artifact expires after one day.
+
+## 3. Decrypt the bundle on Windows
+
+The following commands use OpenSSL. Git for Windows commonly includes OpenSSL in Git Bash; if the `openssl` command is unavailable, install an OpenSSL build from a trusted source.
+
+Open Git Bash in the folder containing `signing-bundle.zip.enc`, then run:
+
+```bash
+read -s -p "Export encryption password: " KEYSTORE_EXPORT_PASSWORD
+echo
+export KEYSTORE_EXPORT_PASSWORD
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 \
+  -in signing-bundle.zip.enc -out signing-bundle.zip \
+  -pass env:KEYSTORE_EXPORT_PASSWORD
+unset KEYSTORE_EXPORT_PASSWORD
 ```
 
-Choose strong passwords and keep the keystore file and passwords in a secure offline backup. The keystore is the signing identity for all future releases. If it is lost, Android will not allow an APK signed with a replacement key to update installations signed with the old key.
+Extract `signing-bundle.zip`. Keep both files:
+- `esde-companion-chinese-release.jks`
+- `signing-credentials.txt`
 
-## 2. Add GitHub Actions repository secrets
+The credentials file contains the keystore password, key alias, and key password. Store it securely with a separate backup of the JKS file. Do not upload either file to GitHub or send them in chat.
 
-Open the repository on GitHub:
+## 4. Add the four release-signing secrets
 
-**Settings → Secrets and variables → Actions → New repository secret**
+Open [Repository Settings → Secrets and variables → Actions](https://github.com/chaosxplay/ES-DE-Companion-Chinese/settings/secrets/actions).
 
-Create these four secrets:
+Use the values from `signing-credentials.txt` and add:
 
 | Secret name | Value |
 |---|---|
-| `ANDROID_KEYSTORE_BASE64` | Base64 encoding of the complete `.jks` file |
-| `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
-| `ANDROID_KEY_ALIAS` | `esdecompanion` |
-| `ANDROID_KEY_PASSWORD` | Key password |
+| `ANDROID_KEYSTORE_BASE64` | Base64 of the complete JKS file |
+| `ANDROID_KEYSTORE_PASSWORD` | `ANDROID_KEYSTORE_PASSWORD` value from the credentials file |
+| `ANDROID_KEY_ALIAS` | `ANDROID_KEY_ALIAS` value from the credentials file |
+| `ANDROID_KEY_PASSWORD` | `ANDROID_KEY_PASSWORD` value from the credentials file |
 
-To copy the Base64 value to the clipboard in PowerShell:
+To copy the JKS Base64 value in PowerShell (run from the folder containing the JKS file):
 
 ```powershell
 [Convert]::ToBase64String([IO.File]::ReadAllBytes(".\\esde-companion-chinese-release.jks")) | Set-Clipboard
 ```
 
-Paste that value into the `ANDROID_KEYSTORE_BASE64` secret. Do not upload the keystore to the repository, commit it, or paste its contents or passwords into an issue or chat.
+Paste the clipboard value into the `ANDROID_KEYSTORE_BASE64` secret. The other three values are copied from `signing-credentials.txt`.
 
-## 3. Publish the first formal release
+After all four release secrets are saved and the encrypted artifact has been decrypted and backed up, delete the temporary `KEYSTORE_EXPORT_PASSWORD` secret from GitHub Settings.
 
-After the secrets are configured and the release workflow is present on `main`, create the Git tag:
+## 5. Create the formal Release from the GitHub website
 
-```text
-v1.0.0-zh
-```
+No terminal or local repository is needed:
 
-Pushing this tag starts `.github/workflows/chinese-release.yml`. The workflow checks out the pinned upstream 1.1.2 source, applies the localization patches, builds and signs the APK, and publishes the APK as the GitHub Release asset.
+1. Open [Releases → Draft a new release](https://github.com/chaosxplay/ES-DE-Companion-Chinese/releases/new).
+2. In **Choose a tag**, enter `v1.0.0-zh`.
+3. Choose **Create new tag: v1.0.0-zh on publish**.
+4. Set the target to `main`.
+5. Use release title `ES-DE Companion 中文版 v1.0.0`.
+6. Publish the release.
 
-## 4. Important installation and update behavior
+Publishing the tag starts `.github/workflows/chinese-release.yml`, which builds the pinned upstream 1.1.2 source, signs the APK with the four release secrets, and attaches the APK to the GitHub Release.
 
-- The app keeps the upstream package ID `com.esde.companion`.
-- The release signing key must remain unchanged for every future release.
-- Preview builds use a runner-generated Debug certificate, not the stable release key. Android may reject an update over a build signed by a different certificate. Back up app settings and be prepared to uninstall the preview before installing the formal release.
-- An existing official upstream installation may also have a different signing certificate. Android does not permit replacing an app signed by a different key in place.
-- The in-app update checker for this edition points to this repository's Releases, so future updates must be published here with the same signing key.
+## 6. Important signing and installation notes
+
+- The Android application ID remains `com.esde.companion`.
+- The generated keystore is the permanent signing identity for this Chinese edition. Keep multiple offline backups. If it is lost, future APKs signed with a replacement key cannot update installations signed with this key.
+- Preview APKs use a temporary GitHub runner Debug certificate. Android may reject an update over a preview build signed with a different certificate. Back up Companion settings and be prepared to uninstall the preview before installing the formal APK.
+- An official upstream installation may also use a different signing key and may not be replaceable in place.
+- Future releases must use the same keystore and update the version/tag deliberately.
