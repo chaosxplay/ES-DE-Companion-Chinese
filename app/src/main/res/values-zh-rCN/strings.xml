@@ -289,9 +289,9 @@
     <string name="onboarding_storage_access">存储访问权限</string>
     <string name="onboarding_storage_description">ES-DE Companion 需要直接读取存储空间中的 ES-DE 日志文件和媒体文件夹。请授予“所有文件访问权限”以继续。</string>
     <string name="onboarding_esde_folder">ES-DE 文件夹</string>
-    <string name="onboarding_esde_folder_description">请选择 ES-DE 本身设置中使用的 ES-DE 文件夹。\n当前路径：%1$s</string>
+    <string name="onboarding_esde_folder_description">请选择 ES-DE 本身设置中使用的 ES-DE 文件夹。&#10;当前路径：%1$s</string>
     <string name="onboarding_incorrect_esde_folder">此文件夹存在，但其中没有找到 settings/es_settings.xml。它似乎不是正确的文件夹，请选择正确的文件夹以继续。</string>
-    <string name="onboarding_media_folder_description">ES-DE 的 downloaded_media 文件夹，用于显示游戏图片。\n当前路径：%1$s</string>
+    <string name="onboarding_media_folder_description">ES-DE 的 downloaded_media 文件夹，用于显示游戏图片。&#10;当前路径：%1$s</string>
     <string name="onboarding_media_folder_missing">ES-DE 设置指向此路径，但该路径不存在。请选择正确的文件夹。</string>
     <string name="onboarding_leftover_scripts">残留脚本文件</string>
     <string name="onboarding_legacy_scripts_description">发现 %1$d 个旧版本 ES-DE Companion 遗留的脚本文件。这些文件已不再需要，删除后可以提升性能。</string>

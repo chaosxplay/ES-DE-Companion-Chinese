@@ -287,9 +287,9 @@
     <string name="onboarding_storage_access">Storage access</string>
     <string name="onboarding_storage_description">ES-DE Companion reads the ES-DE log file and media folder directly from storage. Grant “All files access” to continue.</string>
     <string name="onboarding_esde_folder">ES-DE folder</string>
-    <string name="onboarding_esde_folder_description">Select the ES-DE folder that ES-DE itself is configured to use.\nCurrently: %1$s</string>
+    <string name="onboarding_esde_folder_description">Select the ES-DE folder that ES-DE itself is configured to use.&#10;Currently: %1$s</string>
     <string name="onboarding_incorrect_esde_folder">This folder exists, but settings/es_settings.xml was not found inside it. It appears to be the wrong folder. Choose the correct one to continue.</string>
-    <string name="onboarding_media_folder_description">The ES-DE downloaded_media folder, used to show game artwork.\nCurrently: %1$s</string>
+    <string name="onboarding_media_folder_description">The ES-DE downloaded_media folder, used to show game artwork.&#10;Currently: %1$s</string>
     <string name="onboarding_media_folder_missing">ES-DE settings point to this path, but it does not exist. Choose the correct folder.</string>
     <string name="onboarding_leftover_scripts">Leftover script files</string>
     <string name="onboarding_legacy_scripts_description">Found %1$d leftover script file(s) from an older version of ES-DE Companion. These are no longer required. Removing them will improve performance.</string>

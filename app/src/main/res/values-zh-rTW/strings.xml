@@ -289,9 +289,9 @@
     <string name="onboarding_storage_access">儲存空間存取權限</string>
     <string name="onboarding_storage_description">ES-DE Companion 需要直接讀取儲存空間中的 ES-DE 記錄檔與媒體資料夾。請授予「所有檔案存取權限」以繼續。</string>
     <string name="onboarding_esde_folder">ES-DE 資料夾</string>
-    <string name="onboarding_esde_folder_description">請選擇 ES-DE 本身設定中使用的 ES-DE 資料夾。\n目前路徑：%1$s</string>
+    <string name="onboarding_esde_folder_description">請選擇 ES-DE 本身設定中使用的 ES-DE 資料夾。&#10;目前路徑：%1$s</string>
     <string name="onboarding_incorrect_esde_folder">此資料夾存在，但其中找不到 settings/es_settings.xml。這似乎不是正確的資料夾，請選擇正確的資料夾以繼續。</string>
-    <string name="onboarding_media_folder_description">ES-DE 的 downloaded_media 資料夾，用來顯示遊戲圖片。\n目前路徑：%1$s</string>
+    <string name="onboarding_media_folder_description">ES-DE 的 downloaded_media 資料夾，用來顯示遊戲圖片。&#10;目前路徑：%1$s</string>
     <string name="onboarding_media_folder_missing">ES-DE 設定指向此路徑，但該路徑不存在。請選擇正確的資料夾。</string>
     <string name="onboarding_leftover_scripts">殘留指令碼檔案</string>
     <string name="onboarding_legacy_scripts_description">找到 %1$d 個舊版 ES-DE Companion 遺留的指令碼檔案。這些檔案已不再需要，刪除後可提升效能。</string>
