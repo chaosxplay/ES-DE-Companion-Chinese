@@ -12,8 +12,8 @@
     <string name="access_granted">Access granted.</string>
     <string name="grant_access">Grant access</string>
     <string name="esde_settings_file_found">Found settings/es_settings.xml - this looks right.</string>
-    <string name="folder_not_found_choose_correct">This folder doesn't exist. Choose the correct folder.</string>
-    <string name="checking_esde_installation">Checking ES-DE's installation...</string>
+    <string name="folder_not_found_choose_correct">This folder does not exist. Choose the correct folder.</string>
+    <string name="checking_esde_installation">Checking the ES-DE installation...</string>
     <string name="choose_different_folder">Choose different folder</string>
     <string name="folder_found">Folder found.</string>
     <string name="delete_these_files">Delete these files</string>
