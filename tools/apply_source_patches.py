@@ -562,3 +562,95 @@ for relative, translations in secondary_patches.items():
             source = source.replace(old, f"stringResource(R.string.{resource_name})")
     path.write_text(source, encoding="utf-8")
     print(f"Localized secondary UI file: {relative}")
+
+
+# Widget editor, game-guide browsing/reading, and RetroAchievements screens.
+content_patches = {
+    "ui/widgets/edit/WidgetTypeDialogs.kt": {
+        "Add Widget": "widget_add",
+        "Cancel": "cancel",
+        "Configure Widget": "widget_configure",
+        "Done": "done",
+    },
+    "ui/widgets/edit/EditWidgetsOverlay.kt": {
+        "No widgets yet - open options to add one": "widget_empty_state",
+        "Widget options": "widget_options",
+        "Add Widget": "widget_add",
+        "Configure Widget": "widget_configure",
+        "Move Forwards": "widget_move_forward",
+        "Move Backwards": "widget_move_backward",
+        "Remove Widget": "widget_remove",
+        "Done": "done",
+    },
+    "ui/widgets/edit/WidgetImageConfigControls.kt": {
+        "Image": "widget_image",
+        "Image Scaling": "widget_image_scaling",
+        "Pan & Zoom": "widget_pan_zoom",
+        "Fallback Artwork": "widget_fallback_artwork",
+    },
+    "ui/gameguides/GameGuideLibraryScreen.kt": {
+        "Add a guide": "guides_add_accessibility",
+        "Import": "guides_import",
+        "Close": "close",
+        "Guides": "guides_title",
+        "Game Manual": "guides_game_manual",
+        "Delete": "delete",
+        "Delete this guide?": "guides_delete_confirm_title",
+        "Cancel": "cancel",
+    },
+    "ui/gameguides/GameGuideViewerHeader.kt": {
+        "Previous page": "guide_previous_page",
+        "Next page": "guide_next_page",
+        "Find in guide": "guide_find",
+        "Table of contents": "guide_table_of_contents",
+        "Smaller text": "guide_smaller_text",
+        "Larger text": "guide_larger_text",
+        "Close": "close",
+        "More options": "more_options",
+        "Reflow text": "guide_reflow_text",
+        "Monospace font": "guide_monospace_font",
+        "Next match": "guide_next_match",
+    },
+    "ui/gameguides/GameGuidesBrowserScreen.kt": {
+        "Back": "back",
+        "Reload": "reload",
+        "Close": "close",
+        "Download": "download",
+        "Cancel": "cancel",
+        "Downloading guide": "guides_downloading",
+    },
+    "ui/retroachievements/RetroAchievementsScreen.kt": {
+        "Achievements": "ra_achievements",
+        "Close": "close",
+        "Achievement options": "ra_achievement_options",
+        "Change Game": "ra_change_game",
+        "Supported Hashes": "ra_supported_hashes",
+        "Refresh": "refresh",
+    },
+    "ui/retroachievements/RetroAchievementsGameCorrectionDialog.kt": {
+        "Select the correct game": "ra_select_correct_game",
+        "Search": "search",
+        "Cancel": "cancel",
+    },
+}
+for relative, translations in content_patches.items():
+    path = ROOT / "app/src/main/java/com/esde/companion" / relative
+    source = path.read_text(encoding="utf-8")
+    import_line = "import androidx.compose.ui.res.stringResource"
+    if import_line not in source:
+        package_match = re.search(r"(?m)^package [^\n]+\n", source)
+        if package_match is None:
+            raise SystemExit(f"Could not locate package declaration in {path}")
+        insert_at = package_match.end()
+        source = source[:insert_at] + "\n" + import_line + "\nimport com.esde.companion.R\n" + source[insert_at:]
+    for literal, resource_name in translations.items():
+        old = '"' + literal + '"'
+        if old in source:
+            source = source.replace(old, f"stringResource(R.string.{resource_name})")
+    if relative == "ui/widgets/edit/WidgetImageConfigControls.kt":
+        source = source.replace(
+            'Text(if (current.path.isNotBlank()) "Change Image" else "Choose Image")',
+            'Text(stringResource(if (current.path.isNotBlank()) R.string.widget_change_image else R.string.widget_choose_image))',
+        )
+    path.write_text(source, encoding="utf-8")
+    print(f"Localized content screen: {relative}")
