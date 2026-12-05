@@ -1186,7 +1186,7 @@ patch_compose_file("ui/settings/GameGuidesSettingsContent.kt", {
     'description = "Removes every guide saved for offline reading, across all games.",': "description = stringResource(R.string.guides_clear_storage_description),",
     'buttonLabel = "Clear All Downloaded Guides",': "buttonLabel = stringResource(R.string.guides_clear_all_downloaded),",
     'title = { Text("Clear all downloaded guides?") },': "title = { Text(stringResource(R.string.guides_clear_confirm_title)) },",
-    'Text("This removes every guide saved for offline reading, across all games. This can\\'t be undone.")': "Text(stringResource(R.string.guides_clear_confirm_message))",
+    """Text("This removes every guide saved for offline reading, across all games. This can't be undone.")""": "Text(stringResource(R.string.guides_clear_confirm_message))",
     'Text("Clear All")': "Text(stringResource(R.string.guides_clear_all))",
     'Text("Cancel")': "Text(stringResource(R.string.cancel))",
 })
