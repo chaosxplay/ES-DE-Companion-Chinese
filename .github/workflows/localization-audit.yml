@@ -32,3 +32,4 @@ jobs:
           name: compose-localization-audit
           path: localization-audit.tsv
           if-no-files-found: error
+          retention-days: 1
