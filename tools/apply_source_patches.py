@@ -1023,7 +1023,7 @@ patch_compose_file("ui/settings/DownloadedGuidesScreens.kt", {
     '"No guides remain for this game."': 'stringResource(R.string.guides_empty_game)',
     'contentDescription = "Delete"': 'contentDescription = stringResource(R.string.delete)',
     'Text("Delete this guide?")': 'Text(stringResource(R.string.guides_delete_confirm_title))',
-    'Text("\\"$guideTitle\\" will be removed from offline storage. This can\\'t be undone.")': 'Text(stringResource(R.string.guides_delete_confirm_message, guideTitle))',
+        "Text(\"\\\"$guideTitle\\\" will be removed from offline storage. This can't be undone.\")": 'Text(stringResource(R.string.guides_delete_confirm_message, guideTitle))',
     'Text("Delete")': 'Text(stringResource(R.string.delete))',
     'Text("Cancel")': 'Text(stringResource(R.string.cancel))',
 })
