@@ -10,6 +10,10 @@ on:
       - "tools/**"
       - ".github/workflows/localization-preview.yml"
 
+concurrency:
+  group: localization-preview-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
