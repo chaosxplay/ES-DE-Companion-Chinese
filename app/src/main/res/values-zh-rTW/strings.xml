@@ -278,4 +278,11 @@
     <string name="widget_back_cover">封底圖片</string>
     <string name="widget_physical_media">實體媒體圖片</string>
     <string name="widget_game_media">遊戲：%1$s</string>
+
+    <string name="setup_storage_permission_warning">尚未授予「所有檔案存取權限」。在 Android 系統設定中重新啟用此權限之前，變更資料夾可能不會生效。</string>
+    <string name="not_set">未設定</string>
+    <string name="setup_folder_not_found">找不到資料夾</string>
+    <string name="setup_es_settings_found">已找到 settings/es_settings.xml</string>
+    <string name="setup_incorrect_folder">已找到資料夾，但似乎不是正確的資料夾</string>
+    <string name="setup_folder_found">已找到資料夾</string>
 </resources>
