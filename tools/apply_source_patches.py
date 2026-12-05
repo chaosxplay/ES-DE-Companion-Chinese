@@ -654,3 +654,76 @@ for relative, translations in content_patches.items():
         )
     path.write_text(source, encoding="utf-8")
     print(f"Localized content screen: {relative}")
+
+
+# Fine-grained widget configuration controls and remaining achievement dialogs.
+widget_control_patches = {
+    "ui/widgets/edit/WidgetTextConfigControls.kt": {
+        "Text Color": "widget_text_color",
+        "Background Color": "widget_background_color",
+        "Mode": "widget_mode",
+        "No Rating Behavior": "widget_no_rating_behavior",
+        "Star Fill Color": "widget_star_fill_color",
+        "Star Outline Color": "widget_star_outline_color",
+    },
+    "ui/widgets/edit/WidgetVideoConfigControls.kt": {
+        "Audio": "widget_audio",
+        "Loop": "widget_loop",
+        "Letterbox Bars": "widget_letterbox_bars",
+        "Render Above UI": "widget_render_above_ui",
+    },
+    "ui/widgets/edit/WidgetTransitionConfigControls.kt": {
+        "Image Transitions": "widget_image_transitions",
+        "Logo Transitions": "widget_logo_transitions",
+        "Logo Glint": "widget_logo_glint",
+    },
+    "ui/widgets/edit/WidgetColorConfig.kt": {
+        "Color": "widget_color",
+        "Hex code": "widget_hex_code",
+        "Enter a 6-digit hex code, e.g. 3A7BD5": "widget_invalid_hex",
+    },
+    "ui/widgets/edit/WidgetCornerRadiusConfig.kt": {
+        "Rounded Corners": "widget_rounded_corners",
+    },
+    "ui/gameguides/GameGuideImageViewerScreen.kt": {
+        "Exit": "exit",
+    },
+    "ui/retroachievements/RetroAchievementsSystemGamesScreen.kt": {
+        "Close": "close",
+        "Search games": "ra_search_games",
+        "Clear Search": "drawer_clear_search",
+        "Achievements": "ra_achievements",
+        "Refresh": "refresh",
+        "Back": "back",
+    },
+    "ui/retroachievements/RetroAchievementsHashSupportDialog.kt": {
+        "Supported Game Hashes": "ra_supported_game_hashes",
+        "Close": "close",
+        "None on file.": "ra_none_on_file",
+        "Matches this game's hash": "ra_matches_game_hash",
+    },
+    "ui/retroachievements/RetroAchievementsLeaderboardContent.kt": {
+        "Matched by ROM hash - tap to view supported hashes": "ra_matched_rom_hash",
+        "Matched by title, not verified by ROM hash - tap to view supported hashes": "ra_matched_title_unverified",
+    },
+}
+for relative, translations in widget_control_patches.items():
+    path = ROOT / "app/src/main/java/com/esde/companion" / relative
+    source = path.read_text(encoding="utf-8")
+    import_line = "import androidx.compose.ui.res.stringResource"
+    if import_line not in source:
+        package_match = re.search(r"(?m)^package [^\n]+\n", source)
+        if package_match is None:
+            raise SystemExit(f"Could not locate package declaration in {path}")
+        insert_at = package_match.end()
+        source = source[:insert_at] + "\n" + import_line + "\nimport com.esde.companion.R\n" + source[insert_at:]
+    for literal, resource_name in translations.items():
+        old = '"' + literal + '"'
+        if old in source:
+            source = source.replace(old, f"stringResource(R.string.{resource_name})")
+    if relative == "ui/widgets/edit/WidgetTextConfigControls.kt":
+        dynamic_old = '"Text Size: $' + '{current.fontSizeSp.roundToInt()}sp"'
+        if dynamic_old in source:
+            source = source.replace(dynamic_old, "stringResource(R.string.widget_text_size, current.fontSizeSp.roundToInt())")
+    path.write_text(source, encoding="utf-8")
+    print(f"Localized widget/achievement control: {relative}")
