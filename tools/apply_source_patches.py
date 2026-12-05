@@ -376,10 +376,11 @@ for relative, translations in settings_patches.items():
     source = path.read_text(encoding="utf-8")
     import_line = "import androidx.compose.ui.res.stringResource"
     if import_line not in source:
-        package_end = source.find("\n")
-        if package_end < 0:
+        package_match = re.search(r"(?m)^package [^\\n]+\\n", source)
+        if package_match is None:
             raise SystemExit(f"Could not locate package declaration in {path}")
-        source = source[:package_end + 1] + import_line + "\nimport com.esde.companion.R\n" + source[package_end + 1:]
+        insert_at = package_match.end()
+        source = source[:insert_at] + "\n" + import_line + "\nimport com.esde.companion.R\n" + source[insert_at:]
     if relative == "ui/settings/ThorSettingsContent.kt":
         source = source.replace("private fun calibrationStatusText(", "@Composable\nprivate fun calibrationStatusText(")
         dynamic_old = '"Sensor calibrated (${calibration.sensorName})"'
