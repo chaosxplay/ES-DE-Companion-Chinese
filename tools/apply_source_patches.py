@@ -864,7 +864,7 @@ source = setup_path.read_text(encoding="utf-8")
 source = source.replace(
     '''Text(
                 "All files access isn't currently granted - folder changes below " +
-                    "may not take effect until it's re-enabled in system Settings.
+                    "may not take effect until it's re-enabled in system Settings.",
             )''',
     'Text(stringResource(R.string.setup_storage_permission_warning))',
 )
