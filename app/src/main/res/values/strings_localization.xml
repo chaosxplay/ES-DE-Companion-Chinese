@@ -213,4 +213,30 @@
     <string name="refresh">Refresh</string>
     <string name="ra_select_correct_game">Select the correct game</string>
     <string name="search">Search</string>
+
+    <string name="widget_text_size">Text size: %1$dsp</string>
+    <string name="widget_text_color">Text color</string>
+    <string name="widget_background_color">Background color</string>
+    <string name="widget_mode">Mode</string>
+    <string name="widget_no_rating_behavior">No rating behavior</string>
+    <string name="widget_star_fill_color">Star fill color</string>
+    <string name="widget_star_outline_color">Star outline color</string>
+    <string name="widget_audio">Audio</string>
+    <string name="widget_loop">Loop</string>
+    <string name="widget_letterbox_bars">Letterbox bars</string>
+    <string name="widget_render_above_ui">Render above UI</string>
+    <string name="widget_image_transitions">Image transitions</string>
+    <string name="widget_logo_transitions">Logo transitions</string>
+    <string name="widget_logo_glint">Logo glint</string>
+    <string name="widget_color">Color</string>
+    <string name="widget_hex_code">Hex code</string>
+    <string name="widget_invalid_hex">Enter a 6-digit hex code, for example 3A7BD5</string>
+    <string name="widget_rounded_corners">Rounded corners</string>
+    <string name="exit">Exit</string>
+    <string name="ra_search_games">Search games</string>
+    <string name="ra_supported_game_hashes">Supported game hashes</string>
+    <string name="ra_none_on_file">None on file.</string>
+    <string name="ra_matches_game_hash">Matches the ROM hash for this game</string>
+    <string name="ra_matched_rom_hash">Matched by ROM hash — tap to view supported hashes</string>
+    <string name="ra_matched_title_unverified">Matched by title, not verified by ROM hash — tap to view supported hashes</string>
 </resources>
