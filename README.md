@@ -4,7 +4,7 @@
 
 Unofficial Chinese localization project for [ES-DE Companion](https://github.com/RobZombie9043/es-de-companion).
 
-This repository provides Simplified Chinese and Taiwan Traditional Chinese localization while retaining the upstream application's English fallback and core behavior. It also preserves the upstream dual-display features used by devices such as the AYN Thor.
+This repository provides Simplified Chinese and Taiwan Traditional Chinese localization while retaining the upstream application's English fallback and core behavior. It also preserves the upstream dual-display features used by devices such as the AYN Thor.\n\nMaintainer: [chaosxplay](https://github.com/chaosxplay).
 
 > This is an independent community localization project. It is not an official ES-DE or ES-DE Companion release.
 
@@ -33,7 +33,7 @@ Traditional Chinese is maintained with Taiwan terminology and phrasing rather th
 3. Open a successful workflow run on the `localization/tooling` branch.
 4. Download the `esde-companion-chinese-preview` artifact.
 
-Preview artifacts are temporary and currently retained for **1 day**. The formal release workflow is configured to publish a signed APK under tag `v1.0.0-zh` after release signing secrets are configured. Download the APK promptly after a successful run. These are preview builds, not versioned production releases.
+Preview artifacts are temporary and currently retained for **1 day**. The formal release workflow is configured to publish a signed APK under tag `v1.0.0-zh` after release signing secrets are configured. See [Release signing setup](docs/RELEASE_SIGNING.md). Download the APK promptly after a successful run. These are preview builds, not versioned production releases.
 
 ### Build notes
 
@@ -60,7 +60,7 @@ The preview workflow checks out the upstream `master` branch, applies the locali
 
 本项目为 ES-DE Companion 提供简体中文和台湾繁体中文界面，同时保留英文回退资源及上游应用的核心功能，重点兼容 AYN Thor 等双屏设备。
 
-本项目为非官方社区汉化项目，与 ES-DE 及 ES-DE Companion 官方项目无隶属关系。
+本项目为非官方社区汉化项目，与 ES-DE 及 ES-DE Companion 官方项目无隶属关系。\n\n汉化与维护： [chaosxplay](https://github.com/chaosxplay)。
 
 ### 当前状态
 
@@ -77,7 +77,7 @@ The preview workflow checks out the upstream `master` branch, applies the locali
 3. 打开 `localization/tooling` 分支上构建成功的记录。
 4. 下载名为 `esde-companion-chinese-preview` 的 artifact。
 
-预览构建产物目前只保留 **1 天**，请在构建成功后及时下载。正式发行工作流已准备为 `v1.0.0-zh` 发布签名 APK；需先配置发行签名密钥。
+预览构建产物目前只保留 **1 天**，请在构建成功后及时下载。正式发行工作流已准备为 `v1.0.0-zh` 发布签名 APK；需先配置发行签名密钥，具体步骤见 [发行签名配置](docs/RELEASE_SIGNING.md)。
 
 ### 构建说明
 
@@ -104,7 +104,7 @@ The preview workflow checks out the upstream `master` branch, applies the locali
 
 本專案為 ES-DE Companion 提供簡體中文與台灣繁體中文介面，同時保留英文回退資源及上游應用程式的核心功能，並著重維持 AYN Thor 等雙螢幕裝置的相容性。
 
-本專案為非官方社群漢化專案，與 ES-DE 及 ES-DE Companion 官方專案並無隸屬關係。
+本專案為非官方社群漢化專案，與 ES-DE 及 ES-DE Companion 官方專案並無隸屬關係。\n\n漢化與維護：[chaosxplay](https://github.com/chaosxplay)。
 
 ### 目前狀態
 
@@ -121,7 +121,7 @@ The preview workflow checks out the upstream `master` branch, applies the locali
 3. 開啟 `localization/tooling` 分支上建置成功的紀錄。
 4. 下載名為 `esde-companion-chinese-preview` 的 artifact。
 
-預覽建置產物目前僅保留 **1 天**，請在建置成功後儘速下載。正式發行工作流程已準備以 `v1.0.0-zh` 發布簽章 APK；需先設定發行簽章金鑰。
+預覽建置產物目前僅保留 **1 天**，請在建置成功後儘速下載。正式發行工作流程已準備以 `v1.0.0-zh` 發布簽章 APK；需先設定發行簽章金鑰，步驟請見 [發行簽章設定](docs/RELEASE_SIGNING.md)。
 
 ### 上游與授權
 
