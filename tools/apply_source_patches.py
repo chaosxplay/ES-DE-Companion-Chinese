@@ -26,7 +26,7 @@ if import_line not in source:
     anchor = "import androidx.compose.ui.platform.LocalHapticFeedback"
     if source.count(anchor) != 1:
         raise SystemExit("Could not safely locate Compose import section in MainScreen.kt")
-    source = source.replace(anchor, anchor + "\n" + import_line)
+    source = source.replace(anchor, anchor + "\n" + import_line + "\n" + "import com.esde.companion.R")
 
 TARGET.write_text(source, encoding="utf-8")
 print(f"Applied {len(replacements)} verified localization replacements to {TARGET}")
