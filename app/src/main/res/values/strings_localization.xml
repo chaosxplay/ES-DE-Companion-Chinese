@@ -146,7 +146,7 @@
     <string name="guides_downloaded">Downloaded guides</string>
     <string name="guides_clear_storage">Clear storage</string>
     <string name="guides_clear_confirm_title">Clear all downloaded guides?</string>
-    <string name="guides_clear_confirm_message">This removes every guide saved for offline reading, across all games. This can't be undone.</string>
+    <string name="guides_clear_confirm_message">This removes every guide saved for offline reading across all games. This action cannot be undone.</string>
     <string name="guides_clear_all">Clear all</string>
     <string name="ra_update_screensaver">Update on screensaver</string>
     <string name="ra_sign_out">Sign out</string>
