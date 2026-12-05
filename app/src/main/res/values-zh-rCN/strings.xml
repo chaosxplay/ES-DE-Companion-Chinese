@@ -4,4 +4,10 @@
     <string name="thor_accessibility_service_description">当上盖唤醒保护检测到 Thor 上盖已关闭时，允许 ES-DE Companion 锁定屏幕；检测前台应用以便自动帧率模式切换刷新率；检测持续按住的返回键以供任务终止器使用；并拦截音量按键以实现音量同步。不会检查、记录或操作屏幕内容。</string>
     <string name="main_menu">主菜单</string>
     <string name="app_drawer">应用抽屉</string>
+    <string name="app_language">应用语言</string>
+    <string name="app_language_description">选择 ES-DE Companion 的显示语言</string>
+    <string name="language_follow_system">跟随系统</string>
+    <string name="language_simplified_chinese">简体中文</string>
+    <string name="language_traditional_chinese">繁體中文</string>
+    <string name="language_english">英语</string>
 </resources>
