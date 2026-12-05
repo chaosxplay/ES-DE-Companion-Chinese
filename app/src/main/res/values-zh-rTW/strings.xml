@@ -2,4 +2,6 @@
 <resources>
     <string name="app_name">ES-DE Companion</string>
     <string name="thor_accessibility_service_description">當上蓋喚醒防護偵測到 Thor 上蓋已關閉時，允許 ES-DE Companion 鎖定螢幕；偵測前景 App 以便自動 FPS 模式切換更新率；偵測持續按住的返回鍵以供工作管理員使用；並攔截音量按鈕以實現音量同步。不會檢查、記錄或操作螢幕內容。</string>
+    <string name="main_menu">主選單</string>
+    <string name="app_drawer">應用程式抽屜</string>
 </resources>
