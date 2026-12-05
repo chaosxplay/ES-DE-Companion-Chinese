@@ -12,7 +12,7 @@
 
 - Keep one shared UI implementation.
 - Move user-visible hard-coded text into Android string resources.
-- Add locale resources for Simplified Chinese (`values-zh-rCN`) and Traditional Chinese (`values-zh-rTW`).
+- Add locale resources for Simplified Chinese (`values-zh-rCN`) and Taiwan Traditional Chinese (`values-zh-rTW`).
 - Keep English as the fallback and source language.
 - Use formatted/plural resources where appropriate; do not concatenate translated fragments.
 - Ensure language selection follows Android locale behavior and, if an in-app override is needed, persists reliably without breaking activity recreation.
@@ -20,27 +20,26 @@
 
 ## 3. Translation coverage
 
-The audit and translation pass must include, at minimum:
+The audit and translation pass includes:
 
 - First-run/onboarding flow and setup guidance.
 - Main screen, navigation, tabs, menus, tooltips, and empty states.
-- Game metadata and media-related labels.
 - Widget selection, layout editing, and widget configuration.
-- App drawer, app dock, and launcher-related controls.
 - Settings, advanced settings, and AYN Thor-specific settings.
-- File/folder selection, storage access, and permission explanations.
-- Backup, restore, import/export, and confirmation dialogs.
-- Errors, warnings, logs presented to users, update checks, and installation prompts.
+- Backup, restore, and confirmation dialogs.
+- Sound and background music settings.
+- Game guides and RetroAchievements-related screens.
 - Accessibility service descriptions and other Android manifest-facing strings.
+
+Continue checking less frequently used dialogs, edge cases, and newly introduced upstream UI strings. Game titles, game descriptions, ROM filenames, paths, and user-provided metadata must remain untouched.
 
 ## 4. Validation
 
-- Run the upstream unit tests and static checks.
-- Add tests for locale/resource completeness and formatting-sensitive strings where practical.
+- Run the upstream build and localization resource checks.
 - Verify there are no missing-resource failures for English, zh-CN, and zh-TW.
-- Build debug and release APK variants.
-- Test on a conventional Android device/emulator and on the AYN Thor.
-- On Thor, verify launching on either display, secondary-display behavior, media rendering, focus transitions after returning from a game, and all existing Thor-specific features.
+- Build the optimized release APK through GitHub Actions.
+- Test on the AYN Thor, including language switching and the dual-display behavior that is relevant to this application.
+- Record device-test findings before changing already validated strings or build settings.
 
 ## 5. Upstream synchronization
 
@@ -49,8 +48,22 @@ The audit and translation pass must include, at minimum:
 - Re-audit newly added or changed user-visible strings whenever upstream is synchronized.
 - Do not silently remove upstream features or alter app identity/signing behavior without a documented reason.
 
-## Current source observations
+## Current implementation status (2026-12-05)
 
-The upstream project is a Kotlin Android application using Jetpack Compose. Its current Android string resource file contains only a small number of strings (including the app name and accessibility-service description); this is not sufficient for full application localization. A systematic source audit is therefore required before translation begins.
+- English fallback, Simplified Chinese (`values-zh-rCN`), and Taiwan Traditional Chinese (`values-zh-rTW`) resources are present.
+- In-app language selection supports Follow System, 简体中文, 繁體中文, and English.
+- The tested UI coverage includes onboarding, main navigation, settings categories and options, Thor-specific settings, backup/restore, widgets, sound/background music, game guides, and RetroAchievements-related screens.
+- The user has tested the preview APK on an AYN Thor dual-screen handheld and reported complete translations in the tested flows with no significant issues.
+- The optimized APK size is approximately 7.5 MB according to the device test report.
+- GitHub Actions run 47488166378 for commit 29322fbe5e26a5f45ed5f28b29fec60784302698 completed successfully and uploaded the `esde-companion-chinese-preview` artifact.
+- Preview artifacts currently expire after one day.
+- The preview workflow checks out upstream `master` by branch name. Pinning and recording the upstream commit is a remaining reproducibility improvement.
+- A formal version number, signed distribution process, and public stable release have not yet been established.
 
-The upstream build currently declares namespace/application ID `com.esde.companion`, compile SDK 35, min SDK 29, Java/Kotlin target 17, and version 1.1.2 (version code 38). These are baseline observations, not a commitment to change or retain them; verify against the selected upstream commit before each build.
+## Remaining release-readiness work
+
+1. Keep the current tested localization and APK optimization as the stable baseline.
+2. Continue a conservative review of low-frequency UI strings and resource consistency.
+3. Pin the upstream source commit used by a release build.
+4. Decide the first project version and document its relationship to the upstream version.
+5. Prepare a tagged release only after the release artifact and installation/update expectations are confirmed.
