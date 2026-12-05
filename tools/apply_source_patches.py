@@ -1400,7 +1400,8 @@ source = source.replace(context_anchor, context_anchor + "\nimport androidx.comp
 build_anchor = "import com.esde.companion.BuildConfig"
 if source.count(build_anchor) != 1:
     raise SystemExit("Could not safely locate LongPressSettingsMenu BuildConfig import")
-source = source.replace(build_anchor, build_anchor + "\nimport com.esde.companion.R", 1)
+if "import com.esde.companion.R" not in source:
+    source = source.replace(build_anchor, build_anchor + "\nimport com.esde.companion.R", 1)
 old_version_block = """        Text(
             text = "ES-DE Companion v${BuildConfig.VERSION_NAME}$debugSuffix",
             style = MaterialTheme.typography.bodySmall,
