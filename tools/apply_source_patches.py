@@ -223,4 +223,83 @@ locale_config.write_text("""<?xml version="1.0" encoding="utf-8"?>
 """, encoding="utf-8")
 print("Registered supported app locales in AndroidManifest")
 
+
+# Translate the most visible UI Settings labels.
+ui_path = ROOT / "app/src/main/java/com/esde/companion/ui/settings/UISettingsContent.kt"
+ui_source = ui_path.read_text(encoding="utf-8")
+ui_import = "import androidx.compose.ui.res.stringResource"
+if ui_import not in ui_source:
+    anchor = "import androidx.compose.ui.platform.LocalLifecycleOwner"
+    if ui_source.count(anchor) != 1:
+        raise SystemExit("Could not safely locate UI settings Compose import section")
+    ui_source = ui_source.replace(anchor, anchor + "\\n" + ui_import, 1)
+ui_replacements = {
+    '"Screensaver Screen Behavior"': 'stringResource(R.string.screensaver_screen_behavior)',
+    '"Game Playing Screen Behavior"': 'stringResource(R.string.game_playing_screen_behavior)',
+    '"Manage Systems & Games"': 'stringResource(R.string.manage_systems_games)',
+    '"Close App on Game End"': 'stringResource(R.string.close_app_on_game_end)',
+    '"Force-stop the launched app once the game ends (Thor devices only)"': 'stringResource(R.string.force_stop_app_on_game_end)',
+    '"Launch App on Game Start"': 'stringResource(R.string.launch_app_on_game_start)',
+    '"Launch an app automatically when a game starts"': 'stringResource(R.string.launch_app_automatically)',
+    '"Launch App On"': 'stringResource(R.string.launch_app_on)',
+    '"This Screen"': 'stringResource(R.string.this_screen)',
+    '"Other Screen"': 'stringResource(R.string.other_screen)',
+    '"Overlay Opacity"': 'stringResource(R.string.overlay_opacity)',
+    '"Floating Action Buttons"': 'stringResource(R.string.floating_action_buttons)',
+    '"Top Left"': 'stringResource(R.string.top_left)',
+    '"Top Right"': 'stringResource(R.string.top_right)',
+    '"Bottom Left"': 'stringResource(R.string.bottom_left)',
+    '"Bottom Right"': 'stringResource(R.string.bottom_right)',
+    '"Select App"': 'stringResource(R.string.select_app)',
+    '"Bluetooth permission needed to show Bluetooth status."': 'stringResource(R.string.bluetooth_permission_needed)',
+    '"Grant Permission"': 'stringResource(R.string.grant_permission)',
+}
+for old, new in ui_replacements.items():
+    count = ui_source.count(old)
+    if count == 0:
+        raise SystemExit(f"Expected UI settings text {old!r} was not found")
+    ui_source = ui_source.replace(old, new)
+ui_path.write_text(ui_source, encoding="utf-8")
+print(f"Localized {len(ui_replacements)} UI Settings labels")
+
+# Translate onboarding headings, actions and validation/status messages.
+onboarding_path = ROOT / "app/src/main/java/com/esde/companion/ui/onboarding/OnboardingScreen.kt"
+onboarding_source = onboarding_path.read_text(encoding="utf-8")
+onboarding_import = "import androidx.compose.ui.res.stringResource"
+if onboarding_import not in onboarding_source:
+    anchor = "import androidx.compose.ui.platform.LocalLifecycleOwner"
+    if onboarding_source.count(anchor) != 1:
+        raise SystemExit("Could not safely locate onboarding Compose import section")
+    onboarding_source = onboarding_source.replace(anchor, anchor + "\\n" + onboarding_import, 1)
+onboarding_import_r = "import com.esde.companion.R"
+if onboarding_import_r not in onboarding_source:
+    anchor = "import com.esde.companion.domain.model.MediaFolderValidation"
+    if onboarding_source.count(anchor) != 1:
+        raise SystemExit("Could not safely locate onboarding app import section")
+    onboarding_source = onboarding_source.replace(anchor, anchor + "\\n" + onboarding_import_r, 1)
+onboarding_replacements = {
+    '"ES-DE Companion Setup"': 'stringResource(R.string.onboarding_title)',
+    '"Access granted."': 'stringResource(R.string.access_granted)',
+    '"Grant access"': 'stringResource(R.string.grant_access)',
+    '"Found settings/es_settings.xml - this looks right."': 'stringResource(R.string.esde_settings_file_found)',
+    '"This folder doesn\'t exist. Choose the correct folder."': 'stringResource(R.string.folder_not_found_choose_correct)',
+    '"Checking ES-DE\'s installation..."': 'stringResource(R.string.checking_esde_installation)',
+    '"Choose different folder"': 'stringResource(R.string.choose_different_folder)',
+    '"Folder found."': 'stringResource(R.string.folder_found)',
+    '"Delete these files"': 'stringResource(R.string.delete_these_files)',
+    '"Deleted."': 'stringResource(R.string.deleted)',
+    '"Confirmed - these settings are enabled correctly."': 'stringResource(R.string.settings_confirmed_enabled)',
+    '"es_log.txt not found - check the folder you selected, then go back and fix it."': 'stringResource(R.string.es_log_not_found)',
+    '"Working! ES-DE activity detected."': 'stringResource(R.string.esde_activity_detected)',
+    '"Waiting for activity - browse a system or game in ES-DE now."': 'stringResource(R.string.waiting_for_esde_activity)',
+    '"Back"': 'stringResource(R.string.back)',
+}
+for old, new in onboarding_replacements.items():
+    count = onboarding_source.count(old)
+    if count == 0:
+        raise SystemExit(f"Expected onboarding text {old!r} was not found")
+    onboarding_source = onboarding_source.replace(old, new)
+onboarding_path.write_text(onboarding_source, encoding="utf-8")
+print(f"Localized {len(onboarding_replacements)} onboarding labels")
+
 print("All verified locale patches applied")
