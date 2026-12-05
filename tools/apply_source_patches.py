@@ -498,3 +498,67 @@ private val DockSize.label: String
         source = source.replace(old_label, "")
     path.write_text(source, encoding="utf-8")
     print(f"Localized drawer/dock file: {relative}")
+
+
+# Secondary settings, RetroAchievements, guide management, and app-level dialogs.
+secondary_patches = {
+    "ui/settings/GameGuidesSettingsContent.kt": {
+        "Add Guide": "guides_add_guide",
+        "Load game manual on game start when no guide is available": "guides_load_manual_on_start",
+        "Update on Screensaver": "guides_update_screensaver",
+        "Downloaded Guides": "guides_downloaded",
+        "Clear Storage": "guides_clear_storage",
+        "Clear all downloaded guides?": "guides_clear_confirm_title",
+        "This removes every guide saved for offline reading, across all games. This can't be undone.": "guides_clear_confirm_message",
+        "Clear All": "guides_clear_all",
+        "Cancel": "cancel",
+    },
+    "ui/settings/RetroAchievementsSettingsContent.kt": {
+        "Update on Screensaver": "ra_update_screensaver",
+        "Sign Out": "ra_sign_out",
+        "Username": "ra_username",
+        "Web API Key": "ra_web_api_key",
+        "Connect": "ra_connect",
+        "Get API Key": "ra_get_api_key",
+        "Hide Web API Key": "ra_hide_api_key",
+        "Show Web API Key": "ra_show_api_key",
+    },
+    "ui/settings/SetupSettingsContent.kt": {
+        "ES-DE folder": "setup_esde_folder",
+        "Media folder": "setup_media_folder",
+        "Custom System Images Folder": "setup_custom_system_images_folder",
+        "Custom Logos Folder": "setup_custom_logos_folder",
+        "Custom Music Folder": "setup_custom_music_folder",
+        "Change folder": "setup_change_folder",
+        "Clear folder": "setup_clear_folder",
+        "Choose folder": "setup_choose_folder",
+    },
+    "ui/main/LongPressSettingsMenu.kt": {
+        "Back": "back",
+        "Really Quit?": "quit_confirm_title",
+        "Yes": "yes",
+        "No": "no",
+    },
+    "ui/SystemStatusFabContent.kt": {
+        "Allow": "bluetooth_allow",
+        "Not Now": "bluetooth_not_now",
+        "Allow Bluetooth access?": "bluetooth_permission_title",
+        "Bluetooth access is required to check whether Bluetooth is enabled and show its current status.": "bluetooth_permission_explanation",
+    },
+}
+for relative, translations in secondary_patches.items():
+    path = ROOT / "app/src/main/java/com/esde/companion" / relative
+    source = path.read_text(encoding="utf-8")
+    import_line = "import androidx.compose.ui.res.stringResource"
+    if import_line not in source:
+        package_match = re.search(r"(?m)^package [^\n]+\n", source)
+        if package_match is None:
+            raise SystemExit(f"Could not locate package declaration in {path}")
+        insert_at = package_match.end()
+        source = source[:insert_at] + "\n" + import_line + "\nimport com.esde.companion.R\n" + source[insert_at:]
+    for literal, resource_name in translations.items():
+        old = '"' + literal + '"'
+        if old in source:
+            source = source.replace(old, f"stringResource(R.string.{resource_name})")
+    path.write_text(source, encoding="utf-8")
+    print(f"Localized secondary UI file: {relative}")
