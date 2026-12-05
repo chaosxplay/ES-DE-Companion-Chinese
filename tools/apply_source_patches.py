@@ -398,3 +398,103 @@ for relative, translations in settings_patches.items():
     path.write_text(source, encoding="utf-8")
     print(f"Localized settings file: {relative}")
 
+
+
+# App Drawer, folder management, dock menus, and launcher preferences.
+# Keep these patches scoped to visible Compose strings; app labels and metadata
+# supplied by Android remain untouched and are not translated.
+drawer_patches = {
+    "ui/drawer/AppDrawer.kt": {
+        "New folder": "drawer_new_folder",
+        "Rename folder": "drawer_rename_folder",
+        "Launch on this screen": "drawer_launch_this_screen",
+        "Launch on other screen": "drawer_launch_other_screen",
+        "App Info": "drawer_app_info",
+        "Remove from Folder": "drawer_remove_from_folder",
+        "Add to Folder": "drawer_add_to_folder",
+        "Unhide App": "drawer_unhide_app",
+        "Hide App": "drawer_hide_app",
+        "Add to folder": "drawer_add_to_folder_title",
+        "Cancel": "cancel",
+        "New Folder": "drawer_new_folder_title",
+        "Folder name": "drawer_folder_name",
+    },
+    "ui/drawer/AppDrawerHeader.kt": {
+        "Search apps...": "drawer_search_apps",
+        "Clear Search": "drawer_clear_search",
+        "Android Settings": "drawer_android_settings",
+        "App Settings": "drawer_app_settings",
+    },
+    "ui/dock/AppDock.kt": {
+        "Add app to dock": "dock_add_app_accessibility",
+        "Launch on this screen": "drawer_launch_this_screen",
+        "Launch on other screen": "drawer_launch_other_screen",
+        "App Info": "drawer_app_info",
+        "Move Left": "dock_move_left",
+        "Move Right": "dock_move_right",
+        "Remove from Dock": "dock_remove_app",
+        "Add app to dock": "dock_add_app_title",
+        "Cancel": "cancel",
+    },
+    "ui/settings/AppDrawerSettingsContent.kt": {
+        "Show Search Bar": "drawer_show_search_bar",
+        "Search bar and settings shortcuts at the top of the app drawer": "drawer_search_bar_description",
+        "Sort folders on top of apps": "drawer_sort_folders_top",
+        "Group folders ahead of ungrouped apps instead of sorting them in alphabetically": "drawer_sort_folders_description",
+        "Enable Dock": "dock_enable",
+        "A row of pinned apps at the bottom of the main screen": "dock_description",
+        "Maximum dock apps": "dock_max_apps",
+        "Dock size": "dock_size",
+        "Manage Apps": "drawer_manage_apps",
+        "Choose which apps appear in the App Drawer": "drawer_manage_apps_description",
+        "Grid columns": "drawer_grid_columns",
+    },
+}
+
+for relative, translations in drawer_patches.items():
+    path = ROOT / "app/src/main/java/com/esde/companion" / relative
+    source = path.read_text(encoding="utf-8")
+    import_line = "import androidx.compose.ui.res.stringResource"
+    if import_line not in source:
+        package_match = re.search(r"(?m)^package [^\\n]+\\n", source)
+        if package_match is None:
+            raise SystemExit(f"Could not locate package declaration in {path}")
+        insert_at = package_match.end()
+        source = source[:insert_at] + "\\n" + import_line + "\\nimport com.esde.companion.R\\n" + source[insert_at:]
+    for literal, resource_name in translations.items():
+        old = '"' + literal + '"'
+        if old not in source:
+            continue
+        source = source.replace(old, f"stringResource(R.string.{resource_name})")
+    if relative == "ui/settings/AppDrawerSettingsContent.kt":
+        source = source.replace(
+            'Text(text = "$maxApps apps", style = MaterialTheme.typography.bodyMedium)',
+            'Text(text = stringResource(R.string.dock_app_count, maxApps), style = MaterialTheme.typography.bodyMedium)',
+        )
+        source = source.replace(
+            'Text(text = "$columns columns", style = MaterialTheme.typography.bodyMedium)',
+            'Text(text = stringResource(R.string.drawer_column_count, columns), style = MaterialTheme.typography.bodyMedium)',
+        )
+        source = source.replace(
+            'label = { SegmentedButtonLabel(entry.label) },',
+            '''label = {
+                            SegmentedButtonLabel(stringResource(when (entry) {
+                                DockSize.Small -> R.string.size_small
+                                DockSize.Medium -> R.string.size_medium
+                                DockSize.Large -> R.string.size_large
+                            }))
+                        },''',
+        )
+        old_label = '''// Presentation-only label, same reasoning as ThemePreference.label above.
+private val DockSize.label: String
+    get() =
+        when (this) {
+            DockSize.Small -> "Small"
+            DockSize.Medium -> "Medium"
+            DockSize.Large -> "Large"
+        }
+
+'''
+        source = source.replace(old_label, "")
+    path.write_text(source, encoding="utf-8")
+    print(f"Localized drawer/dock file: {relative}")
