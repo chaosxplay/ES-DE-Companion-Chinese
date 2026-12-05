@@ -310,6 +310,9 @@ print("All verified locale patches applied")
 settings_patches = {
     "ui/settings/OtherSettingsContent.kt": {
         "Check for Updates": "other_check_for_updates",
+        "Update available": "other_update_available",
+        "Up to date": "other_up_to_date",
+        "Check failed": "other_check_failed",
         "Close Companion App on ES-DE Quit": "other_close_companion_on_quit",
         "Close ES-DE Companion when ES-DE quits": "other_close_companion_description",
         "Launch ES-DE on Companion App Start": "other_launch_esde_on_start",
@@ -378,9 +381,12 @@ for relative, translations in settings_patches.items():
             raise SystemExit(f"Could not locate package declaration in {path}")
         source = source[:package_end + 1] + import_line + "\nimport com.esde.companion.R\n" + source[package_end + 1:]
     if relative == "ui/settings/ThorSettingsContent.kt":
+        source = source.replace("private fun calibrationStatusText(", "@Composable\\nprivate fun calibrationStatusText(")
         dynamic_old = '"Sensor calibrated (${calibration.sensorName})"'
         if dynamic_old in source:
             source = source.replace(dynamic_old, "stringResource(R.string.thor_sensor_calibrated, calibration.sensorName)")
+    if relative == "ui/settings/OtherSettingsContent.kt":
+        source = source.replace("private fun UpdateCheckResult.statusText(): String =", "@Composable\\nprivate fun UpdateCheckResult.statusText(): String =")
     for literal, resource_name in translations.items():
         old = '"' + literal + '"'
         count = source.count(old)
