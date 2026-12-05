@@ -456,11 +456,11 @@ for relative, translations in drawer_patches.items():
     source = path.read_text(encoding="utf-8")
     import_line = "import androidx.compose.ui.res.stringResource"
     if import_line not in source:
-        package_match = re.search(r"(?m)^package [^\\n]+\\n", source)
+        package_match = re.search(r"(?m)^package [^\n]+\n", source)
         if package_match is None:
             raise SystemExit(f"Could not locate package declaration in {path}")
         insert_at = package_match.end()
-        source = source[:insert_at] + "\\n" + import_line + "\\nimport com.esde.companion.R\\n" + source[insert_at:]
+        source = source[:insert_at] + "\n" + import_line + "\nimport com.esde.companion.R\n" + source[insert_at:]
     for literal, resource_name in translations.items():
         old = '"' + literal + '"'
         if old not in source:
