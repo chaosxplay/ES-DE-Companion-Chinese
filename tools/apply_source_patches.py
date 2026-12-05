@@ -812,7 +812,8 @@ if import_line not in source:
     if package_match is None:
         raise SystemExit("Could not locate WidgetTypeDialogs package declaration")
     insert_at = package_match.end()
-    source = source[:insert_at] + "\nimport androidx.compose.runtime.Composable\n" + import_line + "\nimport com.esde.companion.R\n" + source[insert_at:]
+    extra_import = "" if "import androidx.compose.runtime.Composable" in source else "import androidx.compose.runtime.Composable\n"
+    source = source[:insert_at] + "\n" + extra_import + import_line + "\nimport com.esde.companion.R\n" + source[insert_at:]
 start = source.index("internal fun WidgetType.label(): String =")
 end = source.index("/**\n * Simple list picker", start)
 localized = """@Composable
