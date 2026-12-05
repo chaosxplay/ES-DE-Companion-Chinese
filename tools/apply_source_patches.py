@@ -1091,3 +1091,22 @@ patch_compose_file("ui/retroachievements/SystemGamesSortFilterRow.kt", {
     "private fun HasAchievementsFilter.displayLabel(): String =",
     "private fun ProgressFilter.displayLabel(): String =",
 ))
+
+
+# Produce a compact, optimized preview APK. The upstream release variant already
+# enables R8 minification and resource shrinking; use the CI debug key when no
+# private release keystore is available so the preview remains installable.
+gradle_file = ROOT / "app/build.gradle.kts"
+gradle_source = gradle_file.read_text(encoding="utf-8")
+release_signing = '''            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }'''
+release_signing_preview = '''            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            } else {
+                signingConfig = signingConfigs.getByName("debug")
+            }'''
+if gradle_source.count(release_signing) != 1:
+    raise SystemExit("Could not safely configure preview signing in app/build.gradle.kts")
+gradle_file.write_text(gradle_source.replace(release_signing, release_signing_preview), encoding="utf-8")
+print("Configured optimized release preview signing")
