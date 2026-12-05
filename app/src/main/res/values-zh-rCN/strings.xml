@@ -285,4 +285,26 @@
     <string name="setup_es_settings_found">已找到 settings/es_settings.xml</string>
     <string name="setup_incorrect_folder">已找到文件夹，但它似乎不是正确的文件夹</string>
     <string name="setup_folder_found">已找到文件夹</string>
+
+    <string name="onboarding_storage_access">存储访问权限</string>
+    <string name="onboarding_storage_description">ES-DE Companion 需要直接读取存储空间中的 ES-DE 日志文件和媒体文件夹。请授予“所有文件访问权限”以继续。</string>
+    <string name="onboarding_esde_folder">ES-DE 文件夹</string>
+    <string name="onboarding_esde_folder_description">请选择 ES-DE 本身设置中使用的 ES-DE 文件夹。\n当前路径：%1$s</string>
+    <string name="onboarding_incorrect_esde_folder">此文件夹存在，但其中没有找到 settings/es_settings.xml。它似乎不是正确的文件夹，请选择正确的文件夹以继续。</string>
+    <string name="onboarding_media_folder_description">ES-DE 的 downloaded_media 文件夹，用于显示游戏图片。\n当前路径：%1$s</string>
+    <string name="onboarding_media_folder_missing">ES-DE 设置指向此路径，但该路径不存在。请选择正确的文件夹。</string>
+    <string name="onboarding_leftover_scripts">残留脚本文件</string>
+    <string name="onboarding_legacy_scripts_description">发现 %1$d 个旧版本 ES-DE Companion 遗留的脚本文件。这些文件已不再需要，删除后可以提升性能。</string>
+    <string name="onboarding_esde_settings">ES-DE 设置</string>
+    <string name="onboarding_event_settings_description">需要在 ES-DE 中启用以下几项设置：主菜单 &gt; 其他设置 &gt;</string>
+    <string name="onboarding_enable_custom_scripts">- “启用自定义事件脚本”</string>
+    <string name="onboarding_enable_browsing_scripts">- “浏览时运行自定义事件脚本”</string>
+    <string name="onboarding_enable_debug_mode">- “调试模式”</string>
+    <string name="onboarding_event_settings_followup">请在 ES-DE 中完成这些更改，然后返回设置菜单上一级，Companion 会自动检测设置状态。</string>
+    <string name="onboarding_debug_skip_warning">警告：es_settings.xml 中启用了“DebugSkipInputLogging”。ES-DE Companion 将无法检测当前浏览方向，因此滑动动画无法正常工作。此项并非必须修复；如需调整，ES-DE 设置菜单中没有此选项，请直接编辑 es_settings.xml 并将其设回 false。</string>
+    <string name="onboarding_confirm_working">确认运行正常</string>
+    <string name="onboarding_live_log_description">现在请在 ES-DE 中浏览一个游戏系统或游戏，以确认日志文件已找到且正在记录活动。</string>
+    <string name="finishing">正在完成……</string>
+    <string name="finish_setup">完成设置</string>
+    <string name="next">下一步</string>
 </resources>
