@@ -278,4 +278,11 @@
     <string name="widget_back_cover">封底图片</string>
     <string name="widget_physical_media">实体媒介图片</string>
     <string name="widget_game_media">游戏：%1$s</string>
+
+    <string name="setup_storage_permission_warning">尚未授予“所有文件访问权限”。在 Android 系统设置中重新启用此权限之前，更改文件夹可能不会生效。</string>
+    <string name="not_set">未设置</string>
+    <string name="setup_folder_not_found">未找到文件夹</string>
+    <string name="setup_es_settings_found">已找到 settings/es_settings.xml</string>
+    <string name="setup_incorrect_folder">已找到文件夹，但它似乎不是正确的文件夹</string>
+    <string name="setup_folder_found">已找到文件夹</string>
 </resources>
