@@ -303,3 +303,102 @@ onboarding_path.write_text(onboarding_source, encoding="utf-8")
 print(f"Localized {len(onboarding_replacements)} onboarding labels")
 
 print("All verified locale patches applied")
+
+
+# Extend localization across the remaining high-traffic settings categories.
+# These substitutions are limited to visible Compose labels and descriptions.
+settings_patches = {
+    "ui/settings/OtherSettingsContent.kt": {
+        "Check for Updates": "other_check_for_updates",
+        "Update available": "other_update_available",
+        "Up to date": "other_up_to_date",
+        "Check failed": "other_check_failed",
+        "Close Companion App on ES-DE Quit": "other_close_companion_on_quit",
+        "Close ES-DE Companion when ES-DE quits": "other_close_companion_description",
+        "Launch ES-DE on Companion App Start": "other_launch_esde_on_start",
+        "Launch ES-DE on the other display when Companion App starts": "other_launch_esde_description",
+        "Debug Logging": "other_debug_logging",
+        "Write a debug log to help diagnose reported issues": "other_debug_logging_description",
+    },
+    "ui/settings/ThorSettingsContent.kt": {
+        "Lid Wake Guard": "thor_lid_wake_guard",
+        "Re-lock the screen if a stray button press wakes it while the lid is closed": "thor_lid_wake_guard_description",
+        "Accessibility service not granted - required to lock the screen": "thor_accessibility_lock_required",
+        "Sensor calibrated (${calibration.sensorName})": "thor_sensor_calibrated",
+        "Checking sensor…": "thor_checking_sensor",
+        "No Hall sensor found on this device": "thor_no_hall_sensor",
+        "Auto FPS Mode": "thor_auto_fps",
+        "Boost the top screen to 120Hz automatically for selected apps": "thor_auto_fps_description",
+        "Accessibility service not granted - required to detect the foreground app": "thor_accessibility_foreground_required",
+        "Privileged settings service not found on this firmware - Auto FPS Mode is unavailable": "thor_auto_fps_unavailable",
+        "Task Killer": "thor_task_killer",
+        "Hold BACK to force-quit": "thor_hold_back_force_quit",
+        "Accessibility service not granted - required to detect the BACK button": "thor_accessibility_back_required",
+        "Privileged settings service not found on this firmware - Task Killer is unavailable": "thor_task_killer_unavailable",
+        "Force-Quit Target": "thor_force_quit_target",
+        "Focus App": "thor_focus_app",
+        "This Screen": "this_screen",
+        "Other Screen": "other_screen",
+        "Both Screens": "thor_both_screens",
+        "Volume Control": "thor_volume_control",
+        "Customize the volume button behavior": "thor_volume_control_description",
+        "Accessibility service not granted - required to intercept the volume buttons": "thor_accessibility_volume_required",
+        "Privileged settings service not found on this firmware - Volume Control is unavailable": "thor_volume_unavailable",
+        "This firmware doesn't expose a bottom-screen volume setting": "thor_bottom_volume_unavailable",
+        "Volume buttons use standard system behavior.": "thor_volume_standard",
+        "Volume buttons control both screens together.": "thor_volume_linked",
+        "Volume buttons control the screen currently in focus.": "thor_volume_follow_focus",
+        "Default": "thor_default",
+        "Synced": "thor_synced",
+        "Focus": "thor_focus",
+        "Choose Trigger Apps": "thor_choose_trigger_apps",
+        "Choose Excluded Apps": "thor_choose_excluded_apps",
+        "Grant": "grant_permission_short",
+    },
+    "ui/settings/BackupRestoreSettingContent.kt": {
+        "Backup & Restore": "backup_restore_title",
+        "Export every setting on this device to a file, or restore from a previously exported file.": "backup_restore_description",
+        "Export Backup": "backup_export",
+        "Restore Backup": "backup_restore",
+        "Restore Backup?": "backup_restore_confirm_title",
+        "This overwrites every current setting with the contents of the selected file.": "backup_restore_warning",
+        "Restore": "restore",
+        "Cancel": "cancel",
+    },
+    "ui/settings/WidgetsSettingsContent.kt": {
+        "Edit Widgets": "widgets_edit_title",
+        "Add, move, and resize widgets on the main screen": "widgets_edit_description",
+    },
+    "ui/settings/SoundSettingsContent.kt": {
+        "Play while browsing systems": "sound_play_browsing_systems",
+        "Play while browsing games": "sound_play_browsing_games",
+        "Play during screensaver": "sound_play_screensaver",
+        "Background Music": "sound_background_music",
+        "Enable background music": "sound_enable_background_music",
+        "Volume During Video Playback": "sound_volume_video",
+        "Unchanged": "sound_unchanged",
+        "Lower": "sound_lower",
+        "Pause": "sound_pause",
+    },
+}
+
+for relative, translations in settings_patches.items():
+    path = ROOT / "app/src/main/java/com/esde/companion" / relative
+    source = path.read_text(encoding="utf-8")
+    import_line = "import androidx.compose.ui.res.stringResource"
+    if import_line not in source:
+        package_end = source.find("\\n")
+        if package_end < 0:
+            raise SystemExit(f"Could not locate package declaration in {path}")
+        source = source[:package_end + 1] + import_line + "\\n" + source[package_end + 1:]
+    for literal, resource_name in translations.items():
+        old = '"' + literal + '"'
+        count = source.count(old)
+        if count == 0:
+            # Dynamic strings and values not rendered as literals are intentionally
+            # excluded from this first safe pass.
+            continue
+        source = source.replace(old, f"stringResource(R.string.{resource_name})")
+    path.write_text(source, encoding="utf-8")
+    print(f"Localized settings file: {relative}")
+
