@@ -1,34 +1,38 @@
-# Release notes
+# 发行说明
 
-## ES-DE Companion Chinese Edition v1.0.0
+## ES-DE Companion 中文版 v1.0.0
 
-- Chinese edition version: `1.0.0-zh` (Android version code 39)
-- Upstream baseline: ES-DE Companion 1.1.2
-- Upstream commit: `8789c5723e6aa553841f5f0f67840e1c03eff472`
-- Maintainer: `chaosxplay`
+- 中文版版本号：`1.0.0-zh`（Android versionCode：39）
+- 上游版本基线：ES-DE Companion 1.1.2
+- 上游提交：`8789c5723e6aa553841f5f0f67840e1c03eff472`
+- 维护者：`chaosxplay`
 
-### Languages
-- English fallback
-- Simplified Chinese (`zh-CN`)
-- Taiwan Traditional Chinese (`zh-TW`)
+### 支持语言
 
-### Included
-- In-app language selection: Follow System, 简体中文, 繁體中文, and English.
-- Localized onboarding, main navigation, settings, Thor-specific options, backup/restore, widgets, sound/background music, game guides, and RetroAchievements-related screens.
-- Chinese edition/version attribution in the settings menu.
-- In-app update checks point to the Chinese edition repository.
+- 英文（默认回退语言）
+- 简体中文（`zh-CN`）
+- 繁体中文（台湾，`zh-TW`）
 
-### Validation
-- Preview build tested on an AYN Thor dual-screen handheld.
-- The user reported complete translations in tested flows with no significant issues.
-- Optimized preview APK size reported at approximately 7.5 MB.
+### 汉化内容
 
-### Maintainer
+- 应用内语言选择：跟随系统、简体中文、繁體中文和 English。
+- 已汉化初始引导、主导航、设置、AYN Thor 专属选项、备份与恢复、小组件、音效与背景音乐、游戏攻略，以及 RetroAchievements 相关界面。
+- 在设置菜单中标注中文版及版本信息。
+- 应用内更新检查指向中文版项目仓库。
 
-- Localization and maintenance: [chaosxplay](https://github.com/chaosxplay).
+### 测试与验证
 
-### Installation and update notes
-- This edition retains the upstream application ID `com.esde.companion`.
-- The formal release APK must be signed with the project's stable release keystore.
-- Preview APKs use the GitHub Actions runner's debug signing identity and are not suitable as the long-term update signing identity. Installing the signed formal release over a preview build may require uninstalling the preview first; back up app settings before switching.
-- Keep the release keystore and its passwords private. Never commit them to this repository.
+- 已在 AYN Thor 双屏掌机上进行预览版构建测试。
+- 已测试的操作流程中，界面翻译完整，未发现明显问题。
+- 优化后的预览版 APK 文件大小约为 7.5 MB。
+
+### 维护者
+
+- 汉化与维护：[chaosxplay](https://github.com/chaosxplay)。
+
+### 安装与更新说明
+
+- 本汉化版沿用上游应用 ID：`com.esde.companion`。
+- 正式发布的 APK 必须使用本项目固定的正式签名密钥签名。
+- 预览版 APK 使用 GitHub Actions 运行环境的调试签名身份，不适合作为长期更新使用的签名身份。从预览版切换到正式签名版时，可能需要先卸载预览版；切换前请备份应用设置。
+- 请妥善保管正式签名密钥库及其密码，切勿将其提交到本仓库。
