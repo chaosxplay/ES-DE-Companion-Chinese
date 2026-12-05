@@ -727,3 +727,131 @@ for relative, translations in widget_control_patches.items():
             source = source.replace(dynamic_old, "stringResource(R.string.widget_text_size, current.fontSizeSp.roundToInt())")
     path.write_text(source, encoding="utf-8")
     print(f"Localized widget/achievement control: {relative}")
+
+
+# Localize enum-backed settings category names/descriptions and widget catalog labels.
+category_path = ROOT / "app/src/main/java/com/esde/companion/ui/settings/SettingsCategory.kt"
+source = category_path.read_text(encoding="utf-8")
+for anchor, addition in [
+    ("import androidx.compose.ui.graphics.vector.ImageVector",
+     "import androidx.compose.runtime.Composable\nimport androidx.compose.ui.res.stringResource\nimport com.esde.companion.R\nimport androidx.compose.ui.graphics.vector.ImageVector"),
+]:
+    if "import androidx.compose.ui.res.stringResource" not in source:
+        if source.count(anchor) != 1:
+            raise SystemExit("Could not locate SettingsCategory import anchor")
+        source = source.replace(anchor, addition, 1)
+source += """
+
+@Composable
+internal fun SettingsCategory.localizedTitle(): String = stringResource(
+    when (this) {
+        SettingsCategory.Widgets -> R.string.widgets_edit_title
+        SettingsCategory.UI -> R.string.category_ui_title
+        SettingsCategory.AppDrawer -> R.string.category_drawer_title
+        SettingsCategory.GameGuides -> R.string.category_guides_title
+        SettingsCategory.RetroAchievements -> R.string.category_ra_title
+        SettingsCategory.Sound -> R.string.sound_background_music
+        SettingsCategory.Other -> R.string.category_other_title
+        SettingsCategory.Setup -> R.string.category_setup_title
+        SettingsCategory.Thor -> R.string.category_thor_title
+    }
+)
+
+@Composable
+internal fun SettingsCategory.localizedDescription(): String = stringResource(
+    when (this) {
+        SettingsCategory.Widgets -> R.string.widgets_edit_description
+        SettingsCategory.UI -> R.string.category_ui_description
+        SettingsCategory.AppDrawer -> R.string.category_drawer_description
+        SettingsCategory.GameGuides -> R.string.category_guides_description
+        SettingsCategory.RetroAchievements -> R.string.category_ra_description
+        SettingsCategory.Sound -> R.string.category_sound_description
+        SettingsCategory.Other -> R.string.category_other_description
+        SettingsCategory.Setup -> R.string.category_setup_description
+        SettingsCategory.Thor -> R.string.category_thor_description
+    }
+)
+"""
+category_path.write_text(source, encoding="utf-8")
+
+shared_path = ROOT / "app/src/main/java/com/esde/companion/ui/settings/SettingsShared.kt"
+source = shared_path.read_text(encoding="utf-8")
+source = source.replace("text = category.title", "text = category.localizedTitle()")
+source = source.replace("text = category.description", "text = category.localizedDescription()")
+shared_path.write_text(source, encoding="utf-8")
+
+menu_path = ROOT / "app/src/main/java/com/esde/companion/ui/main/LongPressSettingsMenu.kt"
+source = menu_path.read_text(encoding="utf-8")
+import_line = "import androidx.compose.ui.res.stringResource"
+if import_line not in source:
+    package_match = re.search(r"(?m)^package [^\n]+\n", source)
+    if package_match is None:
+        raise SystemExit("Could not locate LongPressSettingsMenu package declaration")
+    insert_at = package_match.end()
+    source = source[:insert_at] + "\n" + import_line + "\nimport com.esde.companion.R\n" + source[insert_at:]
+menu_labels = {
+    '"Main Menu"': "stringResource(R.string.main_menu)",
+    "current.category.title": "current.category.localizedTitle()",
+    '"Manage Apps"': "stringResource(R.string.drawer_manage_apps)",
+    '"Trigger Apps"': "stringResource(R.string.thor_choose_trigger_apps)",
+    '"Excluded Apps"': "stringResource(R.string.thor_choose_excluded_apps)",
+    '"Launch App on Game Start"': "stringResource(R.string.launch_app_on_game_start)",
+    '"Downloaded Guides"': "stringResource(R.string.guides_downloaded)",
+    '"Add Guide"': "stringResource(R.string.guides_add_guide)",
+    '"Edit Widgets"': "stringResource(R.string.widgets_edit_title)",
+}
+for old, new in menu_labels.items():
+    source = source.replace(old, new)
+menu_path.write_text(source, encoding="utf-8")
+
+widget_type_path = ROOT / "app/src/main/java/com/esde/companion/ui/widgets/edit/WidgetTypeDialogs.kt"
+source = widget_type_path.read_text(encoding="utf-8")
+import_line = "import androidx.compose.ui.res.stringResource"
+if import_line not in source:
+    package_match = re.search(r"(?m)^package [^\n]+\n", source)
+    if package_match is None:
+        raise SystemExit("Could not locate WidgetTypeDialogs package declaration")
+    insert_at = package_match.end()
+    source = source[:insert_at] + "\nimport androidx.compose.runtime.Composable\n" + import_line + "\nimport com.esde.companion.R\n" + source[insert_at:]
+start = source.index("internal fun WidgetType.label(): String =")
+end = source.index("/**\n * Simple list picker", start)
+localized = """@Composable
+internal fun WidgetType.localizedLabel(): String =
+    when (this) {
+        is WidgetType.SystemLogo -> stringResource(R.string.widget_system_logo)
+        is WidgetType.SystemImage -> stringResource(R.string.widget_system_image)
+        is WidgetType.SystemMedia -> when (mediaType) {
+            MediaType.FanArt -> stringResource(R.string.widget_random_game_fanart)
+            MediaType.Screenshots -> stringResource(R.string.widget_random_game_screenshot)
+            else -> stringResource(R.string.widget_system_media, mediaType.name)
+        }
+        is WidgetType.GameMedia -> when (mediaType) {
+            MediaType.Marquees -> stringResource(R.string.widget_marquee)
+            MediaType.Covers -> stringResource(R.string.widget_box_cover)
+            MediaType.ThreeDBoxes -> stringResource(R.string.widget_3d_box)
+            MediaType.MixImages -> stringResource(R.string.widget_mix_image)
+            MediaType.Screenshots -> stringResource(R.string.widget_screenshot)
+            MediaType.FanArt -> stringResource(R.string.widget_fan_art)
+            MediaType.TitleScreens -> stringResource(R.string.widget_title_screen)
+            MediaType.BackCovers -> stringResource(R.string.widget_back_cover)
+            MediaType.PhysicalMedia -> stringResource(R.string.widget_physical_media)
+            else -> stringResource(R.string.widget_game_media, mediaType.name)
+        }
+        is WidgetType.CustomImage -> stringResource(R.string.widget_custom_image)
+        is WidgetType.ColorBackground -> stringResource(R.string.widget_color_background)
+        is WidgetType.GameDescription -> stringResource(R.string.widget_description)
+        is WidgetType.Rating -> stringResource(R.string.widget_rating)
+        is WidgetType.Video -> stringResource(R.string.widget_video)
+        is WidgetType.AchievementSummary -> stringResource(R.string.ra_achievements)
+        is WidgetType.PlaytimeStats -> stringResource(R.string.widget_time_to_beat)
+    }
+
+"""
+source = source[:start] + localized + source[end:]
+source = source.replace("widgetType.label()", "widgetType.localizedLabel()")
+widget_type_path.write_text(source, encoding="utf-8")
+
+overlay_path = ROOT / "app/src/main/java/com/esde/companion/ui/widgets/edit/EditWidgetsOverlay.kt"
+source = overlay_path.read_text(encoding="utf-8").replace("widget.widgetType.label()", "widget.widgetType.localizedLabel()")
+overlay_path.write_text(source, encoding="utf-8")
+print("Localized settings category titles and widget catalog labels")
