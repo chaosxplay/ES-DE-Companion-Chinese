@@ -885,3 +885,105 @@ source = source.replace('is MediaFolderValidation.FolderNotFound -> "Folder not 
 source = source.replace('is MediaFolderValidation.FolderFound -> "Folder found"', 'is MediaFolderValidation.FolderFound -> stringResource(R.string.setup_folder_found)')
 setup_path.write_text(source, encoding="utf-8")
 print("Localized setup permission and folder validation feedback")
+
+
+# Remaining onboarding instructions and dynamic setup descriptions.
+onboarding_path = ROOT / "app/src/main/java/com/esde/companion/ui/onboarding/OnboardingScreen.kt"
+source = onboarding_path.read_text(encoding="utf-8")
+simple_onboarding = {
+    'title = "Storage access"': 'title = stringResource(R.string.onboarding_storage_access)',
+    'title = "ES-DE folder"': 'title = stringResource(R.string.onboarding_esde_folder)',
+    'title = "Media folder"': 'title = stringResource(R.string.setup_media_folder)',
+    'title = "Leftover script files"': 'title = stringResource(R.string.onboarding_leftover_scripts)',
+    'title = "ES-DE settings"': 'title = stringResource(R.string.onboarding_esde_settings)',
+    'title = "Confirm it\\'s working"': 'title = stringResource(R.string.onboarding_confirm_working)',
+    'Text("Access granted.")': 'Text(stringResource(R.string.access_granted))',
+    'Text("Grant access")': 'Text(stringResource(R.string.grant_access))',
+    'Text("Found settings/es_settings.xml - this looks right.")': 'Text(stringResource(R.string.esde_settings_file_found))',
+    'Text("Checking ES-DE\\'s installation...")': 'Text(stringResource(R.string.checking_esde_installation))',
+    'Text("Choose different folder")': 'Text(stringResource(R.string.choose_different_folder))',
+    'Text("Folder found.")': 'Text(stringResource(R.string.folder_found))',
+    'Text("Delete these files")': 'Text(stringResource(R.string.delete_these_files))',
+    'Text("Deleted.")': 'Text(stringResource(R.string.deleted))',
+    'Text("Confirmed - these settings are enabled correctly.")': 'Text(stringResource(R.string.settings_confirmed_enabled))',
+    'Text("Back")': 'Text(stringResource(R.string.back))',
+}
+for old, new in simple_onboarding.items():
+    source = source.replace(old, new)
+
+source = source.replace(
+    '''description =
+            "ES-DE Companion reads ES-DE's log file and media folder directly " +
+                "from storage. Grant \\"All files access\\" to continue.",''',
+    'description = stringResource(R.string.onboarding_storage_description),',
+)
+source = source.replace(
+    'description = "Select the ES-DE folder ES-DE itself is configured to use.\\nCurrently: $path",',
+    'description = stringResource(R.string.onboarding_esde_folder_description, path),',
+)
+source = source.replace(
+    '''"This folder exists, but settings/es_settings.xml wasn't found inside it - " +
+                        "it appears to be the incorrect folder. Choose the correct one to continue."''',
+    'stringResource(R.string.onboarding_incorrect_esde_folder)',
+)
+source = source.replace(
+    '"This folder doesn\\'t exist. Choose the correct folder."',
+    'stringResource(R.string.folder_not_found_choose_correct)',
+)
+source = source.replace(
+    'description = "ES-DE\\'s downloaded_media folder, used to show game artwork.\\nCurrently: $path",',
+    'description = stringResource(R.string.onboarding_media_folder_description, path),',
+)
+source = source.replace(
+    '"ES-DE\\'s settings point at this path, but it doesn\\'t exist - choose the correct folder."',
+    'stringResource(R.string.onboarding_media_folder_missing)',
+)
+dynamic_count = '"Found $' + '{scriptFiles.size} leftover script file(s) from an older " +'
+source = source.replace(
+    '''description =
+            ''' + dynamic_count + '''
+                "version of ES-DE Companion. These are no longer required - removing them " +
+                "will lead to improved performance.",''',
+    'description = stringResource(R.string.onboarding_legacy_scripts_description, scriptFiles.size),',
+)
+source = source.replace(
+    '''description =
+            "ES-DE Companion needs a few settings enabled in ES-DE itself: " +
+                "Main Menu > Other Settings >",''',
+    'description = stringResource(R.string.onboarding_event_settings_description),',
+)
+for old, new in {
+    'Text("- \\\\"Enable Custom Event Scripts\\\\"")': 'Text(stringResource(R.string.onboarding_enable_custom_scripts))',
+    'Text("- \\\\"Browsing Custom Event Scripts\\\\"")': 'Text(stringResource(R.string.onboarding_enable_browsing_scripts))',
+    'Text("- \\\\"Debug Mode\\\\"")': 'Text(stringResource(R.string.onboarding_enable_debug_mode))',
+}.items():
+    source = source.replace(old, new)
+source = source.replace(
+    '''"Make these changes in ES-DE, then navigate back out of the settings menu - " +
+                    "this will be detected automatically."''',
+    'stringResource(R.string.onboarding_event_settings_followup)',
+)
+source = source.replace(
+    '''"Warning: \\\\"DebugSkipInputLogging\\\\" is enabled in es_settings.xml. ES-DE " +
+                    "Companion won't be able to detect which direction you're navigating, so " +
+                    "slide animations won't work correctly. This isn't required to fix - if " +
+                    "you'd like to, this option isn't in ES-DE's settings menu, so edit " +
+                    "es_settings.xml directly and set it back to false."''',
+    'stringResource(R.string.onboarding_debug_skip_warning)',
+)
+source = source.replace(
+    '''"Browse to a system or game in ES-DE now, to confirm the log is " +
+                "found and generating activity."''',
+    'stringResource(R.string.onboarding_live_log_description)',
+)
+source = source.replace(
+    'nextLabel = if (isCompleting) "Finishing..." else "Finish setup",',
+    'nextLabel = stringResource(if (isCompleting) R.string.finishing else R.string.finish_setup),',
+)
+source = source.replace(
+    'nextLabel: String = "Next",',
+    'nextLabel: String? = null,',
+)
+source = source.replace('Text(nextLabel)', 'Text(nextLabel ?: stringResource(R.string.next))')
+onboarding_path.write_text(source, encoding="utf-8")
+print("Localized extended onboarding flow")
