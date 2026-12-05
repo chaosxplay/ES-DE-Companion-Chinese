@@ -4,8 +4,10 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - "app/src/main/res/values/**"
       - "app/src/main/res/values-zh-rCN/**"
       - "app/src/main/res/values-zh-rTW/**"
+      - "tools/**"
       - ".github/workflows/localization-preview.yml"
 
 permissions:
@@ -28,10 +30,16 @@ jobs:
         run: |
           git clone --depth 1 --branch master https://github.com/RobZombie9043/es-de-companion.git upstream
 
-      - name: Overlay Chinese resources
+      - name: Apply verified Compose localization patches
         run: |
+          python3 tools/apply_source_patches.py
+
+      - name: Overlay Android string resources
+        run: |
+          mkdir -p upstream/app/src/main/res/values
           mkdir -p upstream/app/src/main/res/values-zh-rCN
           mkdir -p upstream/app/src/main/res/values-zh-rTW
+          cp -R app/src/main/res/values/. upstream/app/src/main/res/values/
           cp -R app/src/main/res/values-zh-rCN/. upstream/app/src/main/res/values-zh-rCN/
           cp -R app/src/main/res/values-zh-rTW/. upstream/app/src/main/res/values-zh-rTW/
 
