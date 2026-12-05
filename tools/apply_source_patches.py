@@ -1178,7 +1178,7 @@ patch_compose_file("ui/settings/GameGuidesSettingsContent.kt", {
     'title = "Load game manual on game start when no guide is available",': "title = stringResource(R.string.guides_manual_fallback_title),",
     "description = manualFallbackDescription,": "description = manualFallbackDescription,",
     'title = "Update on Screensaver",': "title = stringResource(R.string.guides_update_screensaver),",
-    'description = "Switch the open Library to the screensaver\\'s game while it\\'s active.",': "description = stringResource(R.string.guides_update_screensaver_description),",
+    """description = "Switch the open Library to the screensaver's game while it's active.",""": "description = stringResource(R.string.guides_update_screensaver_description)",
     'title = "Downloaded Guides",': "title = stringResource(R.string.guides_downloaded),",
     'description = "Browse every guide saved for offline reading, organized by system and game.",': "description = stringResource(R.string.guides_downloaded_description),",
     'buttonLabel = "Browse Downloaded Guides",': "buttonLabel = stringResource(R.string.guides_browse_downloaded),",
