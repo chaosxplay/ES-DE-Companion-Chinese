@@ -215,4 +215,30 @@
     <string name="refresh">刷新</string>
     <string name="ra_select_correct_game">选择正确的游戏</string>
     <string name="search">搜索</string>
+
+    <string name="widget_text_size">文字大小：%1$dsp</string>
+    <string name="widget_text_color">文字颜色</string>
+    <string name="widget_background_color">背景颜色</string>
+    <string name="widget_mode">模式</string>
+    <string name="widget_no_rating_behavior">无评分时的显示方式</string>
+    <string name="widget_star_fill_color">星星填充颜色</string>
+    <string name="widget_star_outline_color">星星描边颜色</string>
+    <string name="widget_audio">音频</string>
+    <string name="widget_loop">循环播放</string>
+    <string name="widget_letterbox_bars">显示黑边</string>
+    <string name="widget_render_above_ui">显示在界面上层</string>
+    <string name="widget_image_transitions">图片转场效果</string>
+    <string name="widget_logo_transitions">Logo 转场效果</string>
+    <string name="widget_logo_glint">Logo 高光效果</string>
+    <string name="widget_color">颜色</string>
+    <string name="widget_hex_code">十六进制代码</string>
+    <string name="widget_invalid_hex">请输入 6 位十六进制颜色代码，例如 3A7BD5</string>
+    <string name="widget_rounded_corners">圆角</string>
+    <string name="exit">退出</string>
+    <string name="ra_search_games">搜索游戏</string>
+    <string name="ra_supported_game_hashes">支持的游戏哈希值</string>
+    <string name="ra_none_on_file">没有可用记录。</string>
+    <string name="ra_matches_game_hash">与此游戏的 ROM 哈希值匹配</string>
+    <string name="ra_matched_rom_hash">通过 ROM 哈希值匹配 — 点击查看支持的哈希值</string>
+    <string name="ra_matched_title_unverified">通过游戏标题匹配，尚未通过 ROM 哈希值验证 — 点击查看支持的哈希值</string>
 </resources>
