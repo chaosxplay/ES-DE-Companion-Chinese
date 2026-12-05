@@ -243,8 +243,6 @@ ui_replacements = {
     '"Launch App on Game Start"': 'stringResource(R.string.launch_app_on_game_start)',
     '"Launch an app automatically when a game starts"': 'stringResource(R.string.launch_app_automatically)',
     '"Launch App On"': 'stringResource(R.string.launch_app_on)',
-    '"This Screen"': 'stringResource(R.string.this_screen)',
-    '"Other Screen"': 'stringResource(R.string.other_screen)',
     '"Overlay Opacity"': 'stringResource(R.string.overlay_opacity)',
     '"Floating Action Buttons"': 'stringResource(R.string.floating_action_buttons)',
     '"Top Left"': 'stringResource(R.string.top_left)',
