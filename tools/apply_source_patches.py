@@ -375,7 +375,7 @@ for relative, translations in settings_patches.items():
     source = path.read_text(encoding="utf-8")
     import_line = "import androidx.compose.ui.res.stringResource"
     if import_line not in source:
-        package_match = re.search(r"(?m)^package [^\\n]+\\n", source)
+        package_match = re.search(r"(?m)^package [^\n]+\n", source)
         if package_match is None:
             raise SystemExit(f"Could not locate package declaration in {path}")
         insert_at = package_match.end()
