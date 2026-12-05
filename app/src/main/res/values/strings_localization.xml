@@ -312,7 +312,7 @@
     <string name="guides_empty_downloaded">No guides downloaded yet.</string>
     <string name="guides_empty_system">No guides downloaded for this system.</string>
     <string name="guides_empty_game">No guides remain for this game.</string>
-    <string name="guides_delete_confirm_message">%1$s will be removed from offline storage. This can't be undone.</string>
+    <string name="guides_delete_confirm_message">%1$s will be removed from offline storage. This action cannot be undone.</string>
     <string name="close_folder">Close folder</string>
     <string name="rename">Rename</string>
     <string name="ra_sort_order">Sort Order</string>
