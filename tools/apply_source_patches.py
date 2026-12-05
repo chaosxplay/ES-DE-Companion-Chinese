@@ -232,7 +232,7 @@ if ui_import not in ui_source:
     anchor = "import androidx.compose.ui.platform.LocalLifecycleOwner"
     if ui_source.count(anchor) != 1:
         raise SystemExit("Could not safely locate UI settings Compose import section")
-    ui_source = ui_source.replace(anchor, anchor + "\\n" + ui_import, 1)
+    ui_source = ui_source.replace(anchor, anchor + "\n" + ui_import, 1)
 ui_replacements = {
     '"Screensaver Screen Behavior"': 'stringResource(R.string.screensaver_screen_behavior)',
     '"Game Playing Screen Behavior"': 'stringResource(R.string.game_playing_screen_behavior)',
@@ -270,13 +270,13 @@ if onboarding_import not in onboarding_source:
     anchor = "import androidx.compose.ui.platform.LocalLifecycleOwner"
     if onboarding_source.count(anchor) != 1:
         raise SystemExit("Could not safely locate onboarding Compose import section")
-    onboarding_source = onboarding_source.replace(anchor, anchor + "\\n" + onboarding_import, 1)
+    onboarding_source = onboarding_source.replace(anchor, anchor + "\n" + onboarding_import, 1)
 onboarding_import_r = "import com.esde.companion.R"
 if onboarding_import_r not in onboarding_source:
     anchor = "import com.esde.companion.domain.model.MediaFolderValidation"
     if onboarding_source.count(anchor) != 1:
         raise SystemExit("Could not safely locate onboarding app import section")
-    onboarding_source = onboarding_source.replace(anchor, anchor + "\\n" + onboarding_import_r, 1)
+    onboarding_source = onboarding_source.replace(anchor, anchor + "\n" + onboarding_import_r, 1)
 onboarding_replacements = {
     '"ES-DE Companion Setup"': 'stringResource(R.string.onboarding_title)',
     '"Access granted."': 'stringResource(R.string.access_granted)',
