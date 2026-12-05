@@ -386,10 +386,10 @@ for relative, translations in settings_patches.items():
     source = path.read_text(encoding="utf-8")
     import_line = "import androidx.compose.ui.res.stringResource"
     if import_line not in source:
-        package_end = source.find("\\n")
+        package_end = source.find("\n")
         if package_end < 0:
             raise SystemExit(f"Could not locate package declaration in {path}")
-        source = source[:package_end + 1] + import_line + "\\n" + source[package_end + 1:]
+        source = source[:package_end + 1] + import_line + "\nimport com.esde.companion.R\n" + source[package_end + 1:]
     if relative == "ui/settings/ThorSettingsContent.kt":
         dynamic_old = '"Sensor calibrated (${calibration.sensorName})"'
         if dynamic_old in source:
