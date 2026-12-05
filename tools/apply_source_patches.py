@@ -324,7 +324,6 @@ settings_patches = {
         "Lid Wake Guard": "thor_lid_wake_guard",
         "Re-lock the screen if a stray button press wakes it while the lid is closed": "thor_lid_wake_guard_description",
         "Accessibility service not granted - required to lock the screen": "thor_accessibility_lock_required",
-        "Sensor calibrated (${calibration.sensorName})": "thor_sensor_calibrated",
         "Checking sensor…": "thor_checking_sensor",
         "No Hall sensor found on this device": "thor_no_hall_sensor",
         "Auto FPS Mode": "thor_auto_fps",
@@ -391,6 +390,10 @@ for relative, translations in settings_patches.items():
         if package_end < 0:
             raise SystemExit(f"Could not locate package declaration in {path}")
         source = source[:package_end + 1] + import_line + "\\n" + source[package_end + 1:]
+    if relative == "ui/settings/ThorSettingsContent.kt":
+        dynamic_old = '"Sensor calibrated (${calibration.sensorName})"'
+        if dynamic_old in source:
+            source = source.replace(dynamic_old, "stringResource(R.string.thor_sensor_calibrated, calibration.sensorName)")
     for literal, resource_name in translations.items():
         old = '"' + literal + '"'
         count = source.count(old)
