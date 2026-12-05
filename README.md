@@ -25,17 +25,9 @@ Traditional Chinese is maintained with Taiwan terminology and phrasing rather th
 - Main application navigation and settings have been localized.
 - Onboarding, Thor-specific settings, backup and restore, widgets, sound/background music, game guides, and RetroAchievements-related screens have been covered.
 - In-app language selection supports Follow System, Simplified Chinese, Traditional Chinese, and English.
-- The user-tested preview build has been checked on an AYN Thor dual-screen handheld. The reported translation coverage is complete for the tested flows, with no significant issues found.
-- The Chinese edition uses its own version number (1.0.0-zh), while recording upstream 1.1.2 as its source baseline. The optimized preview APK is approximately 7.5 MB.
-
-### Get a preview APK
-
-1. Open the repository's **Actions** tab.
-2. Select **Build localization preview**.
-3. Open a successful workflow run on the `localization/tooling` branch.
-4. Download the `esde-companion-chinese-preview` artifact.
-
-Preview artifacts are temporary and currently retained for **1 day**. The formal release workflow is configured to publish a signed APK under tag `v1.0.0-zh` after release signing secrets are configured. See [Release signing setup](docs/RELEASE_SIGNING.md). Download the APK promptly after a successful run. These are preview builds, not versioned production releases.
+- The Chinese edition v1.0.0-zh has been officially released and signed. It has been tested on an AYN Thor dual-screen handheld, with complete translation coverage in the tested flows and no significant issues reported.
+- Upstream source baseline: ES-DE Companion 1.1.2.
+- **[Download the latest Chinese edition APK](https://github.com/chaosxplay/ES-DE-Companion-Chinese/releases/latest)** from GitHub Releases.
 
 ### Build notes
 
@@ -71,17 +63,10 @@ The preview workflow checks out the pinned upstream 1.1.2 commit `8789c5723e6aa5
 - 已完成主界面导航和主要设置页面汉化。
 - 已覆盖初始设置、Thor 专属设置、备份与恢复、小组件、背景音乐与声音、游戏指南及 RetroAchievements 相关页面。
 - 应用内支持“跟随系统”“简体中文”“繁体中文”和“English”语言切换。
-- 当前预览版本已在 AYN Thor 双屏掌机上实测；已测试流程的翻译覆盖完整，暂未发现明显问题。
-- 优化后的预览 APK 约 7.5 MB。
-
-### 获取预览 APK
-
-1. 打开仓库的 **Actions** 页面。
-2. 选择 **Build localization preview** 工作流。
-3. 打开 `localization/tooling` 分支上构建成功的记录。
-4. 下载名为 `esde-companion-chinese-preview` 的 artifact。
-
-预览构建产物目前只保留 **1 天**，请在构建成功后及时下载。正式发行工作流已准备为 `v1.0.0-zh` 发布签名 APK；需先配置发行签名密钥，具体步骤见 [发行签名配置](docs/RELEASE_SIGNING.md)。
+- 中文版 v1.0.0-zh 已正式发布，并使用固定发行密钥签名。
+- 已在 AYN Thor 双屏掌机上实测；已测试流程的翻译覆盖完整，暂未发现明显问题。
+- 上游源码基线为 ES-DE Companion 1.1.2。
+- **[下载最新版中文版 APK](https://github.com/chaosxplay/ES-DE-Companion-Chinese/releases/latest)**，请从 GitHub Releases 获取正式版。
 
 ### 构建说明
 
@@ -117,17 +102,10 @@ The preview workflow checks out the pinned upstream 1.1.2 commit `8789c5723e6aa5
 - 已完成主介面導覽及主要設定頁面的翻譯。
 - 已涵蓋初始設定、Thor 專屬設定、備份與還原、小工具、背景音樂與音效、遊戲指南及 RetroAchievements 相關頁面。
 - 應用程式內支援「跟隨系統」、「簡體中文」、「繁體中文」及「English」語言切換。
-- 目前預覽版本已在 AYN Thor 雙螢幕掌機上實機測試；已測試流程的翻譯涵蓋完整，暫未發現明顯問題。
-- 中文版採用獨立版本號 1.0.0-zh，並註明上游基線為 1.1.2。最佳化後的預覽 APK 約 7.5 MB。
-
-### 取得預覽 APK
-
-1. 開啟儲存庫的 **Actions** 頁面。
-2. 選擇 **Build localization preview** 工作流程。
-3. 開啟 `localization/tooling` 分支上建置成功的紀錄。
-4. 下載名為 `esde-companion-chinese-preview` 的 artifact。
-
-預覽建置產物目前僅保留 **1 天**，請在建置成功後儘速下載。正式發行工作流程已準備以 `v1.0.0-zh` 發布簽章 APK；需先設定發行簽章金鑰，步驟請見 [發行簽章設定](docs/RELEASE_SIGNING.md)。
+- 中文版 v1.0.0-zh 已正式發行，並使用固定發行金鑰簽章。
+- 已在 AYN Thor 雙螢幕掌機上實機測試；已測試流程的翻譯涵蓋完整，暫未發現明顯問題。
+- 上游原始碼基線為 ES-DE Companion 1.1.2。
+- **[下載最新版中文版 APK](https://github.com/chaosxplay/ES-DE-Companion-Chinese/releases/latest)**，請從 GitHub Releases 取得正式版。
 
 ### 上游與授權
 
