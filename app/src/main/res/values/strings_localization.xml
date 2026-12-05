@@ -139,4 +139,36 @@
     <string name="size_small">Small</string>
     <string name="size_medium">Medium</string>
     <string name="size_large">Large</string>
+
+    <string name="guides_add_guide">Add guide</string>
+    <string name="guides_load_manual_on_start">Load game manual on game start when no guide is available</string>
+    <string name="guides_update_screensaver">Update on screensaver</string>
+    <string name="guides_downloaded">Downloaded guides</string>
+    <string name="guides_clear_storage">Clear storage</string>
+    <string name="guides_clear_confirm_title">Clear all downloaded guides?</string>
+    <string name="guides_clear_confirm_message">This removes every guide saved for offline reading, across all games. This can't be undone.</string>
+    <string name="guides_clear_all">Clear all</string>
+    <string name="ra_update_screensaver">Update on screensaver</string>
+    <string name="ra_sign_out">Sign out</string>
+    <string name="ra_username">Username</string>
+    <string name="ra_web_api_key">Web API key</string>
+    <string name="ra_connect">Connect</string>
+    <string name="ra_get_api_key">Get API key</string>
+    <string name="ra_hide_api_key">Hide Web API key</string>
+    <string name="ra_show_api_key">Show Web API key</string>
+    <string name="setup_esde_folder">ES-DE folder</string>
+    <string name="setup_media_folder">Media folder</string>
+    <string name="setup_custom_system_images_folder">Custom system images folder</string>
+    <string name="setup_custom_logos_folder">Custom logos folder</string>
+    <string name="setup_custom_music_folder">Custom music folder</string>
+    <string name="setup_change_folder">Change folder</string>
+    <string name="setup_clear_folder">Clear folder</string>
+    <string name="setup_choose_folder">Choose folder</string>
+    <string name="quit_confirm_title">Really quit?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="bluetooth_allow">Allow</string>
+    <string name="bluetooth_not_now">Not now</string>
+    <string name="bluetooth_permission_title">Allow Bluetooth access?</string>
+    <string name="bluetooth_permission_explanation">Bluetooth access is required to check whether Bluetooth is enabled and show its current status.</string>
 </resources>
