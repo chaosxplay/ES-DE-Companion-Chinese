@@ -788,10 +788,10 @@ if import_line not in source:
     if package_match is None:
         raise SystemExit("Could not locate LongPressSettingsMenu package declaration")
     insert_at = package_match.end()
-    source = source[:insert_at] + "\n" + import_line + "\nimport com.esde.companion.R\nimport com.esde.companion.ui.settings.localizedTitle\n" + source[insert_at:]
+    source = source[:insert_at] + "\n" + import_line + "\nimport com.esde.companion.R\n" + source[insert_at:]
 menu_labels = {
     '"Main Menu"': "stringResource(R.string.main_menu)",
-    "current.category.title": "current.category.localizedTitle()",
+    "current.category.localizedTitle()": "current.category.title",
     '"Manage Apps"': "stringResource(R.string.drawer_manage_apps)",
     '"Trigger Apps"': "stringResource(R.string.thor_choose_trigger_apps)",
     '"Excluded Apps"': "stringResource(R.string.thor_choose_excluded_apps)",
